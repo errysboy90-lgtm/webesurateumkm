@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>e-SURAT UMKM v3.2.1 — Kelola Persuratan Digital dengan Akurasi 100%</title>
+  <meta name="description" content="Sistem manajemen surat, kontrak, dan arsip terintegrasi dengan verifikasi QR real-time">
+  <meta name="theme-color" content="#1E3A5F">
+  <style>
+    :root {
+      --color-primary: #1E3A5F;
+      --color-primary-light: #00d4ff;
+      --color-secondary: #8B5CF6;
+      --color-surface: white;
+      --color-bg: #F8FAFC;
+      --color-on-surface: #1A1A2E;
+      --color-on-surface-variant: #64748B;
+      --color-success: #10b981;
+      --color-warning: #f59e0b;
+      --color-error: #dc2626;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2rem;
+      --space-2xl: 3rem;
+      --space-3xl: 4rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+      --radius-2xl: 1.5rem;
+      --transition-fast: 150ms ease-in-out;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--color-surface);
+      color: var(--color-on-surface);
+      line-height: 1.6;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      height: 64px;
+      background: white;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--space-2xl);
+      z-index: 100;
+    }
+
+    .navbar-brand {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .navbar-search {
+      width: 300px;
+      padding: 10px 16px;
+      background: var(--color-bg);
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-lg);
+      font-size: 14px;
+      transition: all var(--transition-fast);
+    }
+
+    .navbar-search:focus {
+      outline: none;
+      border-color: var(--color-primary-light);
+      box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.1);
+    }
+
+    .navbar-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .btn-login-nav {
+      background: var(--color-primary-light);
+      color: white;
+      padding: 10px 24px;
+      border: none;
+      border-radius: var(--radius-lg);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-login-nav:hover {
+      box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      padding: var(--space-3xl) var(--space-2xl);
+      text-align: center;
+      background: linear-gradient(135deg, rgba(30, 58, 95, 0.03) 0%, rgba(0, 212, 255, 0.03) 100%);
+    }
+
+    .hero-h1 {
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: var(--space-lg);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--color-on-surface-variant);
+      max-width: 600px;
+      margin: 0 auto var(--space-2xl);
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: var(--space-lg);
+      justify-content: center;
+      margin-bottom: var(--space-2xl);
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: 14px 32px;
+      border: none;
+      border-radius: var(--radius-lg);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-primary {
+      background: var(--color-primary-light);
+      color: white;
+      height: 48px;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: var(--color-primary-light);
+      border: 2px solid var(--color-primary-light);
+      height: 48px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(0, 212, 255, 0.1);
+    }
+
+    /* ===== KPI CARDS GRID ===== */
+    .kpi-section {
+      padding: var(--space-3xl) var(--space-2xl);
+      background: var(--color-bg);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-xl);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .kpi-card {
+      background: white;
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-2xl);
+      padding: var(--space-xl);
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition-fast);
+    }
+
+    .kpi-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .kpi-card-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(0, 212, 255, 0.1);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-lg);
+      font-size: 24px;
+    }
+
+    .kpi-card-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      color: var(--color-on-surface-variant);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      margin-bottom: var(--space-sm);
+    }
+
+    .kpi-card-value {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .kpi-card-trend {
+      font-size: 12px;
+      color: var(--color-success);
+    }
+
+    /* ===== FEATURES SECTION ===== */
+    .features-section {
+      padding: var(--space-3xl) var(--space-2xl);
+      background: white;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: var(--space-2xl);
+      text-align: center;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-xl);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      background: white;
+      border: 1px solid #E2E8F0;
+      border-radius: var(--radius-2xl);
+      padding: var(--space-xl);
+      text-align: center;
+      transition: all var(--transition-fast);
+    }
+
+    .feature-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--color-primary-light);
+    }
+
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      background: rgba(0, 212, 255, 0.1);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto var(--space-lg);
+      font-size: 28px;
+    }
+
+    .feature-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .feature-desc {
+      font-size: 14px;
+      color: var(--color-on-surface-variant);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--color-primary);
+      color: white;
+      padding: var(--space-2xl);
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-copyright {
+      font-size: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-xl);
+      margin-bottom: var(--space-lg);
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+      transition: all var(--transition-fast);
+    }
+
+    .footer-link:hover {
+      color: var(--color-primary-light);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0 var(--space-lg);
+      }
+
+      .navbar-search {
+        display: none;
+      }
+
+      .hero-h1 {
+        font-size: 28px;
+      }
+
+      .hero {
+        padding: var(--space-2xl) var(--space-lg);
+      }
+
+      .hero-subtitle {
+        font-size: 16px;
+      }
+
+      .kpi-section,
+      .features-section {
+        padding: var(--space-2xl) var(--space-lg);
+      }
+
+      .hero-ctas {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .navbar {
+        padding: 0 var(--space-md);
+        height: 56px;
+      }
+
+      .navbar-brand {
+        font-size: 16px;
+      }
+
+      .hero-h1 {
+        font-size: 24px;
+      }
+
+      .hero {
+        padding: var(--space-xl) var(--space-md);
+      }
+
+      .section-title {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-brand">📧 e-SURAT UMKM</div>
+    <input type="text" class="navbar-search" placeholder="Search documents...">
+    <div class="navbar-actions">
+      <button class="btn-login-nav" onclick="window.location.href='login.html'">Masuk Admin</button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h1 class="hero-h1">Kelola Persuratan Digital dengan Akurasi 100%</h1>
+    <p class="hero-subtitle">Sistem manajemen surat, kontrak, dan arsip terintegrasi dengan verifikasi QR real-time</p>
+    <div class="hero-ctas">
+      <button class="btn btn-primary" onclick="window.location.href='login.html'">Mulai Sekarang</button>
+      <button class="btn btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Coba Verifikasi QR</button>
+    </div>
+  </section>
+
+  <!-- KPI SECTION -->
+  <section class="kpi-section">
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-card-icon">📮</div>
+        <div class="kpi-card-label">Surat Masuk</div>
+        <div class="kpi-card-value" id="kpi-masuk">1,247</div>
+        <div class="kpi-card-trend">↑ 5% vs week</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-card-icon">📤</div>
+        <div class="kpi-card-label">Surat Keluar</div>
+        <div class="kpi-card-value" id="kpi-keluar">892</div>
+        <div class="kpi-card-trend">↑ 3% vs week</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-card-icon">📋</div>
+        <div class="kpi-card-label">Kontrak Aktif</div>
+        <div class="kpi-card-value" id="kpi-kontrak">156</div>
+        <div class="kpi-card-trend">↑ 2% vs week</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-card-icon">✅</div>
+        <div class="kpi-card-label">Terverifikasi</div>
+        <div class="kpi-card-value" id="kpi-verified">99.8%</div>
+        <div class="kpi-card-trend">↑ 0.2% vs week</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="features-section" id="features">
+    <h2 class="section-title">Fitur Unggulan</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🔢</div>
+        <h3 class="feature-title">Penomoran Atomik</h3>
+        <p class="feature-desc">Sistem penomoran berurut global dengan zero duplikasi guarantee</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔍</div>
+        <h3 class="feature-title">Verifikasi QR</h3>
+        <p class="feature-desc">Scan kode QR untuk verifikasi keaslian dokumen instant</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3 class="feature-title">Keamanan Berlapis</h3>
+        <p class="feature-desc">Autentikasi kuat, RBAC server-side, audit trail lengkap</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📂</div>
+        <h3 class="feature-title">Arsip Digital</h3>
+        <p class="feature-desc">Kelola surat, kontrak, dan dokumen dalam satu sistem</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📧</div>
+        <h3 class="feature-title">Notifikasi Real-time</h3>
+        <p class="feature-desc">Radar tenggat dengan notifikasi H-7, H-30, H-60, H-90</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <h3 class="feature-title">Laporan & Analitik</h3>
+        <p class="feature-desc">Export PDF/Excel dengan filter, sorting, dan auto-sum</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="#" class="footer-link">Privacy</a>
+        <a href="#" class="footer-link">Terms</a>
+        <a href="#" class="footer-link">Contact</a>
+        <a href="#" class="footer-link">Docs</a>
+      </div>
+      <div class="footer-copyright">
+        © 2026 e-SURAT UMKM. Sistem Persuratan & Arsip Digital Terverifikasi.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Load live KPI stats when page loads
+    async function loadKPIStats() {
+      try {
+        const response = await fetch(GAS_URL + '?action=getPublicDashboard');
+        const result = await response.json();
+        if (result.success) {
+          document.getElementById('kpi-masuk').textContent = result.stats?.suratMasuk || '1,247';
+          document.getElementById('kpi-keluar').textContent = result.stats?.suratKeluar || '892';
+          document.getElementById('kpi-kontrak').textContent = result.stats?.kontrakAktif || '156';
+          document.getElementById('kpi-verified').textContent = result.stats?.verificationRate || '99.8%';
+        }
+      } catch (err) {
+        console.log('Could not load live stats:', err);
+      }
+    }
+
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbwZ24ggkzoyw0GCAL5cGVvVb7qtKc7SlxT4TJuKHMTlaYmUi8koktizYbMBxt0QqP34Lg/exec';
+    loadKPIStats();
+  </script>
+</body>
+</html>

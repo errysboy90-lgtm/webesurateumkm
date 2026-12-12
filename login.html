@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — e-SURAT UMKM v3.2.1</title>
+  <meta name="description" content="Login ke sistem manajemen surat dan arsip digital">
+  <meta name="theme-color" content="#0d1321">
+  <style>
+    :root {
+      --color-primary: #1E3A5F;
+      --color-primary-light: #00d4ff;
+      --color-secondary: #8B5CF6;
+      --color-surface: #0d1321;
+      --color-surface-container: #19202d;
+      --color-on-surface: #dce2f5;
+      --color-on-surface-variant: #bbc9cf;
+      --color-error: #ffb4ab;
+      --color-error-container: #93000a;
+      --color-on-error: #690005;
+      --color-success: #10b981;
+      --color-warning: #f59e0b;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2rem;
+      --space-2xl: 3rem;
+      --radius-sm: 0.25rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+      --radius-2xl: 1.5rem;
+      --transition-fast: 150ms ease-in-out;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+      --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, var(--color-surface) 0%, #151c29 100%);
+      color: var(--color-on-surface);
+      line-height: 1.6;
+    }
+
+    /* ===== LOGIN PAGE ===== */
+    .login-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: var(--space-xl);
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      border-radius: var(--radius-2xl);
+      padding: var(--space-2xl) var(--space-xl);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .login-header {
+      text-align: center;
+      margin-bottom: var(--space-2xl);
+    }
+
+    .login-logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: var(--space-sm);
+      letter-spacing: -0.02em;
+    }
+
+    .login-version {
+      font-size: 12px;
+      color: #94A3B8;
+    }
+
+    .login-title {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-top: var(--space-xl);
+      margin-bottom: var(--space-sm);
+      line-height: 1.2;
+    }
+
+    .login-subtitle {
+      font-size: 14px;
+      color: #64748B;
+      margin-bottom: var(--space-xl);
+    }
+
+    /* ===== FORM ELEMENTS ===== */
+    .form-group {
+      margin-bottom: var(--space-lg);
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-primary);
+      margin-bottom: var(--space-sm);
+    }
+
+    .form-input {
+      width: 100%;
+      height: 40px;
+      padding: 10px 14px;
+      border: 1px solid #D1D5DB;
+      border-radius: var(--radius-lg);
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      background: white;
+      color: #1A1A2E;
+      transition: all var(--transition-fast);
+    }
+
+    .form-input::placeholder {
+      color: #94A3B8;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--color-primary-light);
+      box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+    }
+
+    .form-input-group {
+      position: relative;
+    }
+
+    .form-input-toggle {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #64748B;
+      font-size: 18px;
+      padding: 4px 8px;
+    }
+
+    .form-input-toggle:hover {
+      color: var(--color-primary);
+    }
+
+    .form-forgot {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: var(--space-xl);
+    }
+
+    .form-forgot-link {
+      font-size: 12px;
+      color: var(--color-primary-light);
+      text-decoration: none;
+      transition: all var(--transition-fast);
+    }
+
+    .form-forgot-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: 12px 24px;
+      border: none;
+      border-radius: var(--radius-lg);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .btn-login {
+      width: 100%;
+      height: 44px;
+      background: var(--color-primary-light);
+      color: white;
+      margin-bottom: var(--space-lg);
+    }
+
+    .btn-login:hover {
+      box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .btn-login:active {
+      transform: translateY(0);
+    }
+
+    .btn-secondary {
+      width: 100%;
+      height: 44px;
+      background: white;
+      color: #1A1A2E;
+      border: 1px solid #E2E8F0;
+    }
+
+    .btn-secondary:hover {
+      background: #F8FAFC;
+      border-color: var(--color-primary-light);
+    }
+
+    /* ===== ERROR/STATUS STATES ===== */
+    .error-box {
+      background: #FEE2E2;
+      border: 1px solid #FCA5A5;
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      margin-bottom: var(--space-lg);
+      font-size: 13px;
+      color: #991B1B;
+    }
+
+    .error-box-icon {
+      font-weight: 600;
+      margin-right: 4px;
+    }
+
+    .error-attempts {
+      font-size: 12px;
+      color: #7F1D1D;
+      margin-top: 4px;
+    }
+
+    .lockout-box {
+      background: #FFEDD5;
+      border: 1px solid #FCD34D;
+      border-radius: var(--radius-lg);
+      padding: 12px;
+      margin-bottom: var(--space-lg);
+      font-size: 13px;
+      color: #854D0E;
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #E2E8F0;
+    }
+
+    .divider-text {
+      font-size: 12px;
+      color: #64748B;
+      font-weight: 500;
+    }
+
+    /* ===== FOOTER ===== */
+    .login-footer {
+      text-align: center;
+      border-top: 1px solid #E2E8F0;
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+
+    .login-footer-copyright {
+      font-size: 11px;
+      color: #94A3B8;
+      margin-bottom: var(--space-sm);
+    }
+
+    .login-footer-help {
+      font-size: 12px;
+    }
+
+    .login-footer-help-link {
+      color: var(--color-primary-light);
+      text-decoration: none;
+      transition: all var(--transition-fast);
+    }
+
+    .login-footer-help-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ===== LOADING STATE ===== */
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .login-card {
+        padding: var(--space-xl) var(--space-lg);
+      }
+
+      .login-title {
+        font-size: 20px;
+      }
+
+      .login-logo {
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .login-container {
+        padding: var(--space-lg);
+      }
+
+      .login-card {
+        padding: var(--space-lg) var(--space-md);
+      }
+
+      .login-title {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="login-logo">e-SURAT UMKM</div>
+        <div class="login-version">v3.2.1</div>
+      </div>
+
+      <div class="login-title">Masuk ke Sistem</div>
+      <div class="login-subtitle">Gunakan username dan password Anda</div>
+
+      <!-- ERROR STATE (shown conditionally) -->
+      <div id="errorBox" style="display: none;" class="error-box">
+        <span class="error-box-icon">❌</span>
+        <span id="errorMessage">Username atau password salah. Coba lagi atau hubungi admin.</span>
+        <div id="errorAttempts" class="error-attempts"></div>
+      </div>
+
+      <!-- LOCKOUT STATE (shown conditionally) -->
+      <div id="lockoutBox" style="display: none;" class="lockout-box">
+        🔒 Akun terkunci karena terlalu banyak percobaan. Coba lagi dalam 15 menit.
+      </div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <input
+            type="text"
+            id="username"
+            class="form-input"
+            placeholder="Masukkan username atau email"
+            required
+            autocomplete="username"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="form-input-group">
+            <input
+              type="password"
+              id="password"
+              class="form-input"
+              placeholder="Masukkan password"
+              required
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              class="form-input-toggle"
+              onclick="togglePasswordVisibility()"
+              aria-label="Toggle password visibility"
+            >👁️</button>
+          </div>
+        </div>
+
+        <div class="form-forgot">
+          <a href="#" class="form-forgot-link">Lupa Password?</a>
+        </div>
+
+        <button type="submit" class="btn btn-login">
+          <span id="loginButtonText">Masuk</span>
+        </button>
+      </form>
+
+      <div class="divider">
+        <span class="divider-text">atau</span>
+      </div>
+
+      <button type="button" class="btn btn-secondary">
+        📁 Masuk dengan Akun Domain
+      </button>
+
+      <div class="login-footer">
+        <div class="login-footer-copyright">© 2026 e-SURAT UMKM</div>
+        <div class="login-footer-help">
+          <a href="#" class="login-footer-help-link">Butuh bantuan?</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Configuration
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbwZ24ggkzoyw0GCAL5cGVvVb7qtKc7SlxT4TJuKHMTlaYmUi8koktizYbMBxt0QqP34Lg/exec';
+    const LOGIN_TIMEOUT = 5000; // 5 seconds
+    const MAX_LOGIN_ATTEMPTS = 5;
+    const LOCKOUT_DURATION = 15 * 60 * 1000; // 15 minutes
+
+    // Password visibility toggle
+    function togglePasswordVisibility() {
+      const input = document.getElementById('password');
+      const isPassword = input.type === 'password';
+      input.type = isPassword ? 'text' : 'password';
+    }
+
+    // Handle login
+    async function handleLogin(event) {
+      event.preventDefault();
+
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const errorBox = document.getElementById('errorBox');
+      const lockoutBox = document.getElementById('lockoutBox');
+      const loginButton = event.target.querySelector('button[type="submit"]');
+
+      // Reset error display
+      errorBox.style.display = 'none';
+      lockoutBox.style.display = 'none';
+
+      // Check for local lockout
+      const lockoutKey = `esurat_lockout_${username}`;
+      const lockoutTime = localStorage.getItem(lockoutKey);
+      if (lockoutTime && Date.now() < parseInt(lockoutTime)) {
+        lockoutBox.style.display = 'block';
+        return;
+      }
+
+      // Disable button
+      loginButton.disabled = true;
+      loginButton.textContent = '⏳ Memproses...';
+
+      try {
+        const response = await fetch(GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'login',
+            username: username,
+            password: password
+          })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          // Store token
+          localStorage.setItem('esurat_token', result.token);
+          localStorage.setItem('esurat_username', username);
+          localStorage.setItem('esurat_role', result.role);
+          localStorage.removeItem(lockoutKey); // Clear lockout
+
+          // Redirect to admin
+          window.location.href = 'admin.html';
+        } else {
+          // Handle specific error codes
+          if (result.code === 'ACCOUNT_LOCKED') {
+            lockoutBox.style.display = 'block';
+            localStorage.setItem(lockoutKey, Date.now() + LOCKOUT_DURATION);
+          } else {
+            // Show error
+            errorBox.style.display = 'block';
+            document.getElementById('errorMessage').textContent = result.message;
+
+            // Track attempts locally
+            const attemptsKey = `esurat_attempts_${username}`;
+            let attempts = parseInt(localStorage.getItem(attemptsKey) || '0') + 1;
+            localStorage.setItem(attemptsKey, attempts);
+
+            if (attempts < MAX_LOGIN_ATTEMPTS) {
+              document.getElementById('errorAttempts').textContent = `${attempts} of ${MAX_LOGIN_ATTEMPTS} attempts`;
+            }
+          }
+        }
+      } catch (err) {
+        errorBox.style.display = 'block';
+        document.getElementById('errorMessage').textContent = `Error: ${err.message}`;
+      } finally {
+        loginButton.disabled = false;
+        loginButton.textContent = 'Masuk';
+      }
+    }
+
+    // Check if already logged in
+    function checkAuth() {
+      const token = localStorage.getItem('esurat_token');
+      if (token) {
+        window.location.href = 'admin.html';
+      }
+    }
+
+    // Run on load
+    checkAuth();
+  </script>
+</body>
+</html>
