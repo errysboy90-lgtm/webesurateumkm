@@ -1,0 +1,552 @@
+<!DOCTYPE html><html class="dark" lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Form Tambah Kontak CRM - e-SURAT UMKM v3.2.1</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-surface": "#dce2f5",
+            "on-secondary-container": "#c4abff",
+            "surface-tint": "#3cd7ff",
+            "inverse-on-surface": "#2a303f",
+            "on-surface-variant": "#bbc9cf",
+            "on-error": "#690005",
+            "outline": "#859398",
+            "surface-container": "#19202d",
+            "on-secondary-fixed-variant": "#5516be",
+            "surface-variant": "#2e3543",
+            "error": "#ffb4ab",
+            "tertiary-fixed-dim": "#4edea3",
+            "tertiary": "#6af7ba",
+            "on-tertiary-fixed": "#002113",
+            "surface-container-highest": "#2e3543",
+            "on-error-container": "#ffdad6",
+            "primary-fixed": "#b4ebff",
+            "surface-container-high": "#232a38",
+            "on-secondary": "#3c0091",
+            "on-background": "#dce2f5",
+            "surface-bright": "#333948",
+            "tertiary-container": "#49da9f",
+            "secondary-container": "#571bc1",
+            "inverse-surface": "#dce2f5",
+            "primary-container": "#00d4ff",
+            "on-secondary-fixed": "#23005c",
+            "surface": "#0d1321",
+            "on-primary-container": "#00586b",
+            "on-tertiary": "#003824",
+            "background": "#0d1321",
+            "secondary-fixed-dim": "#d0bcff",
+            "on-tertiary-fixed-variant": "#005236",
+            "surface-container-lowest": "#070e1b",
+            "surface-dim": "#0d1321",
+            "on-primary": "#003642",
+            "secondary-fixed": "#e9ddff",
+            "secondary": "#d0bcff",
+            "primary": "#a8e8ff",
+            "outline-variant": "#3c494e",
+            "on-primary-fixed": "#001f27",
+            "primary-fixed-dim": "#3cd7ff",
+            "surface-container-low": "#151c29",
+            "inverse-primary": "#00677e",
+            "error-container": "#93000a",
+            "on-tertiary-container": "#005c3e",
+            "on-primary-fixed-variant": "#004e5f",
+            "tertiary-fixed": "#6ffbbe"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "margin": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-md": "1rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "label-lg": ["Inter"],
+            "body-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "headline-md": ["Inter"],
+            "label-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "label-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-sm": ["Inter"]
+          },
+          "fontSize": {
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .glass-card {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .glow-focus:focus {
+      box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.25);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070e1b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2e3543;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3c494e;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Fixed Desktop) -->
+<aside class="fixed left-0 top-0 h-screen w-64 z-40 hidden md:flex flex-col justify-between p-4 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/40 dark:border-outline-variant/40 backdrop-blur-md" id="sidebar">
+<div class="flex flex-col gap-4 overflow-y-auto pr-1">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-2">
+<div class="w-9 h-9 rounded-lg bg-primary-container/15 border border-primary-container/40 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container" data-icon="mark_email_read">mark_email_read</span>
+</div>
+<div class="min-w-0">
+<div class="font-title-md text-title-md font-bold text-primary dark:text-primary truncate">e-SURAT UMKM</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">v3.2.1 Enterprise</div>
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+<span>Buat Surat Baru</span>
+</button>
+<!-- Navigation Tabs (12 items, active: Pengguna) -->
+<nav aria-label="Navigasi Utama" class="flex flex-col gap-1 mt-1">
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="inbox">inbox</span>
+<span>Surat Masuk</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="outbox">outbox</span>
+<span>Surat Keluar</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="forward_to_inbox">forward_to_inbox</span>
+<span>Disposisi</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="radar">radar</span>
+<span>Radar Tenggat</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="inventory_2">inventory_2</span>
+<span>Arsip Digital</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="description">description</span>
+<span>Template Surat</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="menu_book">menu_book</span>
+<span>Buku Agenda</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="assessment">assessment</span>
+<span>Laporan</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-primary dark:text-primary font-semibold border-l-2 border-primary pl-3 bg-surface-container-high/60 hover:bg-surface-container-high dark:hover:bg-surface-container-high active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="group" style="font-variation-settings: 'FILL' 1;">group</span>
+<span>Pengguna</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="history">history</span>
+<span>Log Aktivitas</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" data-icon="settings">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer Profile -->
+<div class="pt-3 border-t border-outline-variant/40 flex items-center gap-3 px-2">
+<img class="w-9 h-9 rounded-full object-cover border border-primary-container/40 shrink-0" data-alt="A professional corporate portrait of an Indonesian enterprise administrator in modern dark navy attire, illuminated by subtle cyan rim lighting in a sleek dark-mode futuristic office environment with glassmorphism accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB86hZu8JibxLDG7fuywwzl3bCjNWiatnOZxMhjfSBdfG_GAj2Ij_VK-Qntb6NyAMX9wIAIZWgEYcKHrhZGGDVNqGvJGG_96pTmt0BMwCEYs7u89kyQblBABToTBTFyKkDHJej2AKizkyAWHJimtEkMjcKQ2f3PujBX_iYgLJdTeaHVwnMBokWfvGu4MZyvkMTjL1YMBnPoP-U4lgw8FaGNSZi5Ce50AeL11LOvm0o">
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface truncate">Admin UMKM</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">admin@umkm.id</div>
+</div>
+</div>
+</aside>
+<!-- Main Shell Wrapper -->
+<div class="md:pl-64 flex flex-col min-h-screen">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-50 w-full bg-surface-container/80 dark:bg-surface-container/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto">
+<div class="flex items-center gap-6">
+<a class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary tracking-tight" href="#">e-SURAT UMKM</a>
+<nav aria-label="Navigasi Atas" class="hidden lg:flex items-center gap-6">
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Beranda</a>
+<a class="font-label-lg text-label-lg text-primary dark:text-primary font-semibold border-b-2 border-primary pb-1 hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Fitur</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Radar Tenggat</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Arsip</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<!-- Search Bar on Right -->
+<div class="hidden sm:flex items-center relative">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3 pointer-events-none" data-icon="search">search</span>
+<input class="pl-9 pr-4 py-1.5 w-48 lg:w-64 rounded-lg bg-surface-container-lowest/90 border border-outline-variant/40 text-body-sm font-body-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary-container glow-focus transition-all" placeholder="Cari surat atau kontak..." type="text">
+</div>
+<!-- Trailing Icon Action -->
+<button aria-label="Notifikasi" class="relative p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+<!-- Trailing Primary Action -->
+<button class="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-lg bg-surface-container-high border border-primary-container/40 text-primary font-label-lg text-label-lg hover:bg-primary-container/15 active:scale-95 transition-all duration-150" type="button">
+            Masuk Admin
+          </button>
+<!-- Profile Avatar -->
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant/60" data-alt="A clean minimalist avatar of an Indonesian UMKM admin user with subtle cyan and purple glassmorphic glow on a deep navy background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFsG9tGcyeBqh-HkDTXqnP4GTPBbd8PsIz4lc750ylHh-lvBPQUBEJTQakV8I9S9TH5EBBTHN0sxUThysSUdjEqrVu-RPByAsWjX8t-DmK3xO71n1eCTcyYLEZFalEP-6nkzrQuD3A_8e2JMaRi5M6XTDHwK7Ylb5b0qc9vMvs42CFrfZRixbIceF1cE_lcQy6oRkb3xzlA1-LcpgqmZV77nEPC7BZ_AaNBL2ajsM">
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6">
+<!-- Breadcrumb & Top Action -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">CRM Kontak</a>
+<span class="material-symbols-outlined text-[16px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary font-semibold">Tambah Kontak Baru</span>
+</nav>
+<a class="inline-flex items-center gap-2 self-start sm:self-auto px-4 py-2 rounded-lg bg-surface-container/80 glass-card border border-outline-variant/50 text-on-surface font-label-lg text-label-lg hover:border-primary-container/60 hover:text-primary active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[18px]" data-icon="arrow_back">arrow_back</span>
+<span>Kembali ke Daftar</span>
+</a>
+</div>
+<!-- Page Header -->
+<div class="mb-8">
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-tight">
+          Tambah Kontak CRM Baru
+        </h1>
+<p class="mt-2 font-body-lg text-body-lg text-on-surface-variant max-w-3xl">
+          Tambahkan data mitra, vendor, pelanggan, atau instansi pemerintah ke dalam database terpusat.
+        </p>
+</div>
+<!-- 2-Column Fluid Grid (65% Left / 35% Right) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column (Main Form - 8 cols ~66%) -->
+<div class="lg:col-span-8">
+<form class="bg-surface-container/80 glass-card border border-outline-variant/40 rounded-xl p-6 space-y-8 shadow-lg" id="crmContactForm">
+<!-- Bagian 1: Informasi Perusahaan / Instansi -->
+<section class="space-y-5">
+<div class="flex items-center gap-3 pb-3 border-b border-outline-variant/30">
+<div class="w-8 h-8 rounded-lg bg-primary-container/15 border border-primary-container/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container text-[18px]" data-icon="domain">domain</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Bagian 1: Informasi Perusahaan / Instansi</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Identitas legal dan alamat korespondensi resmi</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<div class="md:col-span-2">
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="companyName">
+                    Nama Perusahaan / Instansi <span class="text-error">*</span>
+</label>
+<input class="w-full px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/50 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container glow-focus transition-all" id="companyName" name="companyName" placeholder="PT. Nusantara Jaya Abadi" required="" type="text">
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="partnerCategory">
+                    Kategori Mitra <span class="text-error">*</span>
+</label>
+<select class="w-full px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/50 text-body-md font-body-md text-on-surface focus:outline-none focus:border-primary-container glow-focus transition-all" id="partnerCategory" name="partnerCategory" required="">
+<option disabled="" selected="" value="">Pilih kategori mitra...</option>
+<option value="vendor">Mitra Pengadaan / Vendor</option>
+<option value="customer">Customer / Klien</option>
+<option value="government">Instansi Pemerintah</option>
+<option value="banking">Perbankan / Keuangan</option>
+<option value="other">Lainnya</option>
+</select>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="npwp">
+                    NPWP
+                  </label>
+<input class="w-full px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/50 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container glow-focus transition-all" id="npwp" maxlength="20" name="npwp" placeholder="00.000.000.0-000.000" type="text">
+</div>
+<div class="md:col-span-2">
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="address">
+                    Alamat Lengkap
+                  </label>
+<textarea class="w-full px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/50 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container glow-focus transition-all resize-y" id="address" name="address" placeholder="Jl. Jenderal Sudirman Kav. 52-53, Jakarta Selatan, DKI Jakarta 12190" rows="3"></textarea>
+</div>
+<div class="md:col-span-2"><label class="block font-label-lg text-label-lg text-on-surface mb-2">Status Kontak</label><div class="grid grid-cols-2 gap-3 max-w-md"><label class="relative cursor-pointer"><input checked="" class="sr-only peer" name="contactStatus" type="radio" value="active"><div class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/50 text-on-surface-variant font-label-lg text-label-lg transition-all peer-checked:bg-tertiary-container/15 peer-checked:border-tertiary/40 peer-checked:text-tertiary"><span class="w-2 h-2 rounded-full bg-tertiary"></span><span>Aktif</span></div></label><label class="relative cursor-pointer"><input class="sr-only peer" name="contactStatus" type="radio" value="inactive"><div class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/50 text-on-surface-variant font-label-lg text-label-lg transition-all peer-checked:bg-surface-container-high peer-checked:border-outline-variant peer-checked:text-on-surface"><span class="w-2 h-2 rounded-full bg-outline"></span><span>Nonaktif</span></div></label></div></div></div>
+</section>
+<!-- Bagian 2: Informasi Narahubung (PIC) & Kontak -->
+<section class="space-y-5">
+<div class="flex items-center gap-3 pb-3 border-b border-outline-variant/30">
+<div class="w-8 h-8 rounded-lg bg-secondary-container/25 border border-secondary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary text-[18px]" data-icon="contact_phone">contact_phone</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Bagian 2: Informasi Narahubung (PIC) &amp; Kontak</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Data penanggung jawab untuk komunikasi langsung</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="picName">
+                    Nama PIC / Penanggung Jawab <span class="text-error">*</span>
+</label>
+<input class="w-full px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/50 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container glow-focus transition-all" id="picName" name="picName" placeholder="Budi Santoso" required="" type="text">
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="picRole">
+                    Jabatan PIC
+                  </label>
+<input class="w-full px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/50 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container glow-focus transition-all" id="picRole" name="picRole" placeholder="Manajer Pengadaan" type="text">
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="phone">
+                    Nomor Telepon / WhatsApp <span class="text-error">*</span>
+</label>
+<input class="w-full px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/50 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container glow-focus transition-all" id="phone" name="phone" placeholder="+62 812-3456-7890" required="" type="tel">
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="email">
+                    Email Resmi <span class="text-error">*</span>
+</label>
+<input class="w-full px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/50 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container glow-focus transition-all" id="email" name="email" placeholder="pengadaan@nusantarajaya.co.id" required="" type="email">
+</div>
+</div>
+</section>
+<!-- Bagian 3: Catatan Internal & Tag -->
+<section class="space-y-5">
+<div class="flex items-center gap-3 pb-3 border-b border-outline-variant/30">
+<div class="w-8 h-8 rounded-lg bg-tertiary-container/15 border border-tertiary/30 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-[18px]" data-icon="label">label</span>
+</div>
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Bagian 3: Catatan Internal &amp; Tag</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Metadata internal untuk klasifikasi dan termin pembayaran</p>
+</div>
+</div>
+<div class="space-y-5">
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="internalNotes">
+                    Catatan Internal
+                  </label>
+<textarea class="w-full px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/50 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-primary-container glow-focus transition-all resize-y" id="internalNotes" name="internalNotes" placeholder="Contoh: Termin pembayaran NET 30, prioritas pengiriman dokumen fisik via kurir..." rows="3"></textarea>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="tagInput">
+                    Tag / Label
+                  </label>
+<div class="p-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/50 focus-within:border-primary-container transition-all">
+<div class="flex flex-wrap items-center gap-2 mb-2" id="tagContainer">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/15 text-primary font-label-md text-label-md border border-primary-container/30">
+<span>#VendorPrioritas</span>
+<button aria-label="Hapus tag" class="hover:text-error focus:outline-none" onclick="this.parentElement.remove()" type="button">
+<span class="material-symbols-outlined text-[14px]" data-icon="close">close</span>
+</button>
+</span>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container/15 text-tertiary font-label-md text-label-md border border-tertiary/30">
+<span>#PKP</span>
+<button aria-label="Hapus tag" class="hover:text-error focus:outline-none" onclick="this.parentElement.remove()" type="button">
+<span class="material-symbols-outlined text-[14px]" data-icon="close">close</span>
+</button>
+</span>
+</div>
+<input class="w-full bg-transparent border-0 p-1 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:ring-0" id="tagInput" placeholder="Ketik tag lalu tekan Enter (misal: #NET30)..." type="text">
+</div>
+<div class="flex flex-wrap items-center gap-2 mt-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Saran cepat:</span>
+<button class="px-2 py-0.5 rounded-full bg-surface-container-high hover:bg-primary-container/20 text-on-surface-variant hover:text-primary font-label-sm text-label-sm transition-colors" onclick="addTag('#NET30')" type="button">+ #NET30</button>
+<button class="px-2 py-0.5 rounded-full bg-surface-container-high hover:bg-primary-container/20 text-on-surface-variant hover:text-primary font-label-sm text-label-sm transition-colors" onclick="addTag('#BUMN')" type="button">+ #BUMN</button>
+<button class="px-2 py-0.5 rounded-full bg-surface-container-high hover:bg-primary-container/20 text-on-surface-variant hover:text-primary font-label-sm text-label-sm transition-colors" onclick="addTag('#KontrakTahunan')" type="button">+ #KontrakTahunan</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Form Action Buttons -->
+<div class="pt-6 border-t border-outline-variant/30 flex flex-col-reverse sm:flex-row items-center justify-end gap-3">
+<button class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-surface-container-high/70 border border-outline-variant/50 text-on-surface font-label-lg text-label-lg hover:bg-surface-container-highest active:scale-95 transition-all duration-150" onclick="window.history.back()" type="button">
+                Batal
+              </button>
+<button class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 shadow-sm hover:brightness-110 active:scale-95 transition-all duration-150" type="submit">
+<span class="material-symbols-outlined text-[18px]" data-icon="save">save</span>
+<span>Simpan Kontak</span>
+</button>
+</div>
+</form>
+</div>
+<!-- Right Column (Info & Guide Panel - 4 cols ~33%) -->
+<aside class="lg:col-span-4 space-y-6">
+<!-- Kartu Panduan Pengisian -->
+<div class="bg-surface-container/80 glass-card border border-primary-container/25 rounded-xl p-6 space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container/15 border border-primary-container/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary-container text-[20px]" data-icon="tips_and_updates">tips_and_updates</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Panduan Pengisian</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              Kontak yang disimpan akan otomatis tersedia pada fitur <span class="text-primary font-medium">autocomplete</span> di seluruh modul persuratan dan transaksi:
+            </p>
+<ul class="space-y-2.5 font-body-sm text-body-sm text-on-surface-variant">
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]" data-icon="check_circle">check_circle</span>
+<span>Surat Masuk &amp; Surat Keluar</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]" data-icon="check_circle">check_circle</span>
+<span>Kontrak Kerja &amp; Perjanjian</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]" data-icon="check_circle">check_circle</span>
+<span>E-Faktur &amp; Dokumen Perpajakan</span>
+</li>
+<li class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-tertiary text-[16px]" data-icon="check_circle">check_circle</span>
+<span>Berita Acara Serah Terima (BAST)</span>
+</li>
+</ul>
+</div>
+<!-- Kartu Integrasi & Keamanan Data -->
+<div class="bg-surface-container/80 glass-card border border-secondary/25 rounded-xl p-6 space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-secondary-container/25 border border-secondary/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="verified_user">verified_user</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface">Integrasi &amp; Keamanan Data</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              Penghapusan kontak menggunakan mekanisme <span class="text-secondary font-medium">soft-delete</span> untuk menjaga integritas riwayat interaksi, referensi surat terdahulu, dan <span class="text-on-surface font-medium">audit trail</span> perusahaan.
+            </p>
+<div class="p-3 rounded-lg bg-surface-container-lowest/80 border border-outline-variant/30 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary-container text-[18px] mt-0.5 shrink-0" data-icon="lock">lock</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+                Data NPWP dan kontak PIC terenkripsi sesuai standar keamanan arsip digital UMKM.
+              </span>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/40 dark:border-outline-variant/40 mt-12">
+<div class="w-full px-6 py-8 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          © 2025 e-SURAT UMKM v3.2.1. Hak Cipta Dilindungi.
+        </p>
+<nav aria-label="Navigasi Footer" class="flex flex-wrap items-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Kebijakan Privasi</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Syarat &amp; Ketentuan</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Bantuan</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Kontak</a>
+</nav>
+</div>
+</footer>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl bg-surface-container-high border border-tertiary/40 text-on-surface shadow-xl glass-card" id="toast">
+<span class="material-symbols-outlined text-tertiary" data-icon="check_circle">check_circle</span>
+<span class="font-label-lg text-label-lg" id="toastMessage">Kontak CRM berhasil disimpan!</span>
+</div>
+<script>
+    // NPWP Auto-format: 00.000.000.0-000.000
+    const npwpInput = document.getElementById('npwp');
+    npwpInput.addEventListener('input', function (e) {
+      let digits = e.target.value.replace(/\D/g, '').substring(0, 15);
+      let formatted = '';
+      if (digits.length > 0) formatted += digits.substring(0, 2);
+      if (digits.length > 2) formatted += '.' + digits.substring(2, 5);
+      if (digits.length > 5) formatted += '.' + digits.substring(5, 8);
+      if (digits.length > 8) formatted += '.' + digits.substring(8, 9);
+      if (digits.length > 9) formatted += '-' + digits.substring(9, 12);
+      if (digits.length > 12) formatted += '.' + digits.substring(12, 15);
+      e.target.value = formatted;
+    });
+
+    // Tag Input Handler
+    const tagInput = document.getElementById('tagInput');
+    const tagContainer = document.getElementById('tagContainer');
+
+    function addTag(rawTag) {
+      let tag = rawTag.trim();
+      if (!tag) return;
+      if (!tag.startsWith('#')) tag = '#' + tag;
+
+      const chip = document.createElement('span');
+      chip.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/15 text-primary font-label-md text-label-md border border-primary-container/30';
+      chip.innerHTML = `
+        <span>${tag}</span>
+        <button type="button" onclick="this.parentElement.remove()" class="hover:text-error focus:outline-none" aria-label="Hapus tag">
+          <span class="material-symbols-outlined text-[14px]">close</span>
+        </button>
+      `;
+      tagContainer.appendChild(chip);
+    }
+
+    tagInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ',') {
+        e.preventDefault();
+        addTag(tagInput.value.replace(',', ''));
+        tagInput.value = '';
+      }
+    });
+
+    // Form Submit Handler
+    document.getElementById('crmContactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const toast = document.getElementById('toast');
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3500);
+    });
+  </script>
+
+
+</body></html>

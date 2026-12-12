@@ -1,0 +1,409 @@
+<!DOCTYPE html><html class="dark" lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>CRM Kontak Mitra &amp; Instansi - e-SURAT UMKM v3.2.1</title>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-container": "#c4abff",
+            "surface": "#0d1321",
+            "primary-fixed-dim": "#3cd7ff",
+            "error": "#ffb4ab",
+            "surface-dim": "#0d1321",
+            "inverse-on-surface": "#2a303f",
+            "tertiary-container": "#49da9f",
+            "surface-container-high": "#232a38",
+            "on-tertiary-container": "#005c3e",
+            "primary": "#a8e8ff",
+            "outline-variant": "#3c494e",
+            "on-surface-variant": "#bbc9cf",
+            "surface-container-lowest": "#070e1b",
+            "surface-bright": "#333948",
+            "on-tertiary-fixed": "#002113",
+            "tertiary": "#6af7ba",
+            "secondary": "#d0bcff",
+            "error-container": "#93000a",
+            "primary-fixed": "#b4ebff",
+            "secondary-fixed": "#e9ddff",
+            "on-primary-fixed-variant": "#004e5f",
+            "primary-container": "#00d4ff",
+            "on-error-container": "#ffdad6",
+            "on-error": "#690005",
+            "on-background": "#dce2f5",
+            "background": "#0d1321",
+            "tertiary-fixed": "#6ffbbe",
+            "on-primary-container": "#00586b",
+            "on-secondary": "#3c0091",
+            "surface-container-highest": "#2e3543",
+            "inverse-surface": "#dce2f5",
+            "on-primary-fixed": "#001f27",
+            "secondary-container": "#571bc1",
+            "surface-container-low": "#151c29",
+            "on-tertiary": "#003824",
+            "on-surface": "#dce2f5",
+            "on-primary": "#003642",
+            "on-secondary-fixed": "#23005c",
+            "inverse-primary": "#00677e",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-secondary-fixed-variant": "#5516be",
+            "outline": "#859398",
+            "surface-variant": "#2e3543",
+            "on-tertiary-fixed-variant": "#005236",
+            "secondary-fixed-dim": "#d0bcff",
+            "surface-tint": "#3cd7ff",
+            "surface-container": "#19202d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1321;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2e3543;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3c494e;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- SideNavBar (Desktop Fixed Left) -->
+<aside class="hidden lg:flex fixed left-0 top-0 h-screen w-64 z-40 flex-col justify-between p-4 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/40 dark:border-outline-variant/40 backdrop-blur-md">
+<div class="flex flex-col gap-6 overflow-y-auto pr-1">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 pt-1">
+<div class="w-9 h-9 rounded-lg bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary-container shrink-0">
+<span class="material-symbols-outlined text-xl">verified_user</span>
+</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md font-bold text-primary dark:text-primary tracking-tight">e-SURAT UMKM</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">v3.2.1 Enterprise</span>
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-lg">add</span>
+<span>Buat Surat Baru</span>
+</button>
+<!-- Navigation Links (12 Tabs) -->
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">inbox</span>
+<span>Surat Masuk</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">outbox</span>
+<span>Surat Keluar</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">forward_to_inbox</span>
+<span>Disposisi</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">radar</span>
+<span>Radar Tenggat</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">inventory_2</span>
+<span>Arsip Digital</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">description</span>
+<span>Template Surat</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">menu_book</span>
+<span>Buku Agenda</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">assessment</span>
+<span>Laporan</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-primary dark:text-primary font-semibold border-l-2 border-primary pl-3 bg-surface-container-high/50 font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">group</span>
+<span>Pengguna</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">history</span>
+<span>Log Aktivitas</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 font-label-lg text-label-lg hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer Profile -->
+<div class="pt-3 border-t border-outline-variant/40 flex items-center gap-3 px-2">
+<img alt="Avatar Administrator e-SURAT" class="w-9 h-9 rounded-full object-cover border border-primary-container/40 shrink-0" data-alt="A professional corporate portrait of an Indonesian enterprise administrator in modern dark navy business attire, illuminated by subtle cyan and purple ambient lighting in a futuristic glassmorphic office environment, high-clarity digital SaaS aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbMTv_D5p1F56inmh6rwCSN8JJgjDRQ3dCf7qVl2YgJ8SN4C9dsLxsoLq1CJCghy_s9yQ2MA-WFXN4GTNyrO49mQtvOW73o22MXdo8gCFPJlZrDAxcM0WVZoTYIeOQfHwprktuEwKQYeSr6BKh3jcQC1oyQ5AUQwkiUJEvJEieLh6JqJhZTZOYFdBQYzzpGIgxVmArv4CwnqfvEuEU5B1Kx4cZEBNUroG7_TAyP40">
+<div class="flex flex-col min-w-0">
+<span class="font-label-lg text-label-lg text-on-surface truncate">Budi Santoso</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Admin Utama</span>
+</div>
+</div>
+</aside>
+<!-- Main Wrapper -->
+<div class="flex-1 flex flex-col lg:pl-64 min-h-screen">
+<!-- TopNavBar (Sticky) -->
+<header class="sticky top-0 z-50 w-full bg-surface-container/80 dark:bg-surface-container/80 backdrop-blur-md border-b border-outline-variant/40 dark:border-outline-variant/40 shadow-sm">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto">
+<div class="flex items-center gap-8">
+<a class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary tracking-tight lg:hidden" href="#">e-SURAT UMKM</a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Beranda</a>
+<a class="font-label-lg text-label-lg text-primary dark:text-primary font-semibold border-b-2 border-primary pb-1 hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Fitur</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Radar Tenggat</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Arsip</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center bg-surface-container-lowest border border-outline-variant/40 rounded-lg px-3 py-1.5 focus-within:border-primary-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-lg mr-2">search</span>
+<input class="bg-transparent border-none p-0 font-body-sm text-body-sm text-on-surface placeholder-on-surface-variant focus:ring-0 w-40" placeholder="Cari cepat..." type="text">
+</div>
+<button aria-label="Notifikasi" class="relative p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors duration-200">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+<button class="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-lg bg-surface-container-high border border-primary-container/30 text-primary font-label-md text-label-md hover:bg-primary-container/10 active:scale-95 transition-all duration-150">
+            Masuk Admin
+          </button>
+<img alt="Avatar Admin UMKM" class="w-8 h-8 rounded-full object-cover border border-outline-variant/60" data-alt="A clean, modern headshot of an Indonesian UMKM business manager wearing smart casual attire against a deep dark navy background with soft cyan rim lighting, matching a high-tech enterprise document management interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwkKkMoWPFezcjDyAfL0123qPqIpasLKe1q4U-fgBHyupN9DPDcrVeM4057gCtyxiIOpgkdlDOE3yAjXDhfwa4INkETOgA5JlaCEoWbrReMOipFKxtDkLrHnv3SMvZIi7oLsQDxbHwdpKrV7982X8k7JDyNR1h7IzdMDvIOEy2f96ln-ASRTaJibkx3jx1z5UlJTEb0TSZI-mKsH6WrCmmAlT3ng0LGgk6-4Z0SeQ">
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 text-on-surface-variant font-label-md text-label-md mb-1">
+<span>CRM &amp; Direktori</span>
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+<span class="text-primary">Kontak Mitra &amp; Instansi</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface">CRM Kontak Mitra &amp; Instansi</h1>
+</div>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold shadow-sm hover:opacity-90 active:scale-95 transition-all duration-150 shrink-0">
+<span class="material-symbols-outlined text-lg">person_add</span>
+<span>+ Tambah Kontak</span>
+</button>
+</div>
+<!-- 2-Column Enterprise Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<!-- Left Column: Search, Category Filters & Contacts Table -->
+<section class="lg:col-span-7 flex flex-col gap-4 bg-surface-container/70 backdrop-blur-md border border-primary-container/20 rounded-xl p-5">
+<!-- Search & Filter Bar -->
+<div class="flex flex-col gap-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/50 font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" id="contact-search" placeholder="Cari nama perusahaan, PIC, email, atau nomor telepon..." type="text">
+</div>
+<!-- Category Filter Pills -->
+<div class="flex flex-wrap items-center gap-2" id="category-filters">
+<button class="cat-btn px-3 py-1.5 rounded-full font-label-md text-label-md bg-primary-container/20 text-primary border border-primary-container/40 transition-all" data-category="Semua">Semua</button>
+<button class="cat-btn px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-high/60 text-on-surface-variant border border-outline-variant/40 hover:text-on-surface transition-all" data-category="Klien">Klien</button>
+<button class="cat-btn px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-high/60 text-on-surface-variant border border-outline-variant/40 hover:text-on-surface transition-all" data-category="Vendor">Vendor</button>
+<button class="cat-btn px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-high/60 text-on-surface-variant border border-outline-variant/40 hover:text-on-surface transition-all" data-category="Instansi Pemerintah">Instansi Pemerintah</button>
+<button class="cat-btn px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-high/60 text-on-surface-variant border border-outline-variant/40 hover:text-on-surface transition-all" data-category="Perbankan">Perbankan</button>
+</div>
+</div>
+<!-- CRM Contacts Table -->
+<div class="overflow-x-auto -mx-5 px-5">
+<table class="w-full text-left border-collapse">
+<thead><tr class="border-b border-outline-variant/40 text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider"><th class="py-2.5 pr-2">Nama Perusahaan/Kontak</th><th class="py-2.5 px-2">Kategori</th><th class="py-2.5 px-2">Telepon &amp; Email</th><th class="py-2.5 px-2">PIC</th><th class="py-2.5 px-2 text-center">Interaksi</th><th class="py-2.5 pl-2 text-right">Aksi</th></tr></thead>
+<tbody class="divide-y divide-outline-variant/20 font-body-md text-body-md" id="contacts-tbody"><tr class="contact-row cursor-pointer bg-primary-container/10 border-l-2 border-primary-container hover:bg-surface-container-high/60 transition-colors" data-cat="Klien" data-name="PT Nusantara Jaya Abadi"><td class="py-2.5 pr-2 max-w-[140px]"><div class="font-semibold text-primary truncate">PT Nusantara Jaya Abadi</div><div class="font-body-sm text-body-sm text-on-surface-variant truncate">Jakarta Selatan</div></td><td class="py-2.5 px-2 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-container/15 text-primary border border-primary-container/30">Klien</span></td><td class="py-2.5 px-2 max-w-[150px]"><div class="text-on-surface font-body-sm text-body-sm truncate">+62 21 5550 1928</div><div class="text-on-surface-variant font-body-sm text-body-sm truncate">procurement@nusantarajaya.co.id</div></td><td class="py-2.5 px-2 max-w-[100px] text-on-surface truncate">Rina Kusuma</td><td class="py-2.5 px-2 text-center"><span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full font-label-md text-label-md bg-surface-container-highest text-on-surface">24</span></td><td class="py-2.5 pl-2 text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-0.5"><button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Lihat Detail"><span class="material-symbols-outlined text-lg">visibility</span></button><button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Edit"><span class="material-symbols-outlined text-lg">edit</span></button><button class="p-1 rounded-lg text-error/80 hover:text-error hover:bg-error-container/20 transition-colors" title="Hapus"><span class="material-symbols-outlined text-lg">delete</span></button></div></td></tr><tr class="contact-row cursor-pointer hover:bg-surface-container-high/60 transition-colors" data-cat="Vendor" data-name="CV Berkah Mandiri Logistik"><td class="py-2.5 pr-2 max-w-[140px]"><div class="font-semibold text-on-surface truncate">CV Berkah Mandiri Logistik</div><div class="font-body-sm text-body-sm text-on-surface-variant truncate">Surabaya</div></td><td class="py-2.5 px-2 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-secondary-container/30 text-secondary border border-secondary/30">Vendor</span></td><td class="py-2.5 px-2 max-w-[150px]"><div class="text-on-surface font-body-sm text-body-sm truncate">+62 31 8472 3310</div><div class="text-on-surface-variant font-body-sm text-body-sm truncate">admin@berkahlogistik.id</div></td><td class="py-2.5 px-2 max-w-[100px] text-on-surface truncate">Hendra Wijaya</td><td class="py-2.5 px-2 text-center"><span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full font-label-md text-label-md bg-surface-container-highest text-on-surface">16</span></td><td class="py-2.5 pl-2 text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-0.5"><button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Lihat Detail"><span class="material-symbols-outlined text-lg">visibility</span></button><button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Edit"><span class="material-symbols-outlined text-lg">edit</span></button><button class="p-1 rounded-lg text-error/80 hover:text-error hover:bg-error-container/20 transition-colors" title="Hapus"><span class="material-symbols-outlined text-lg">delete</span></button></div></td></tr><tr class="contact-row cursor-pointer hover:bg-surface-container-high/60 transition-colors" data-cat="Instansi Pemerintah" data-name="Dinas Koperasi &amp; UMKM DKI"><td class="py-2.5 pr-2 max-w-[140px]"><div class="font-semibold text-on-surface truncate">Dinas Koperasi &amp; UMKM DKI</div><div class="font-body-sm text-body-sm text-on-surface-variant truncate">Jakarta Pusat</div></td><td class="py-2.5 px-2 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-tertiary-container/15 text-tertiary border border-tertiary/30">Instansi</span></td><td class="py-2.5 px-2 max-w-[150px]"><div class="text-on-surface font-body-sm text-body-sm truncate">+62 21 3451 8890</div><div class="text-on-surface-variant font-body-sm text-body-sm truncate">sekretariat@dinkop.jakarta.go.id</div></td><td class="py-2.5 px-2 max-w-[100px] text-on-surface truncate">Drs. Ahmad Fauzi</td><td class="py-2.5 px-2 text-center"><span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full font-label-md text-label-md bg-surface-container-highest text-on-surface">11</span></td><td class="py-2.5 pl-2 text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-0.5"><button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Lihat Detail"><span class="material-symbols-outlined text-lg">visibility</span></button><button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Edit"><span class="material-symbols-outlined text-lg">edit</span></button><button class="p-1 rounded-lg text-error/80 hover:text-error hover:bg-error-container/20 transition-colors" title="Hapus"><span class="material-symbols-outlined text-lg">delete</span></button></div></td></tr><tr class="contact-row cursor-pointer hover:bg-surface-container-high/60 transition-colors" data-cat="Perbankan" data-name="Bank Mandiri Cabang Sudirman"><td class="py-2.5 pr-2 max-w-[140px]"><div class="font-semibold text-on-surface truncate">Bank Mandiri Cabang Sudirman</div><div class="font-body-sm text-body-sm text-on-surface-variant truncate">Jakarta Selatan</div></td><td class="py-2.5 px-2 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-container/15 text-primary border border-primary-container/30">Perbankan</span></td><td class="py-2.5 px-2 max-w-[150px]"><div class="text-on-surface font-body-sm text-body-sm truncate">+62 21 5299 7700</div><div class="text-on-surface-variant font-body-sm text-body-sm truncate">umkm.sudirman@bankmandiri.co.id</div></td><td class="py-2.5 px-2 max-w-[100px] text-on-surface truncate">Siti Rahmawati</td><td class="py-2.5 px-2 text-center"><span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full font-label-md text-label-md bg-surface-container-highest text-on-surface">9</span></td><td class="py-2.5 pl-2 text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-0.5"><button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Lihat Detail"><span class="material-symbols-outlined text-lg">visibility</span></button><button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Edit"><span class="material-symbols-outlined text-lg">edit</span></button><button class="p-1 rounded-lg text-error/80 hover:text-error hover:bg-error-container/20 transition-colors" title="Hapus"><span class="material-symbols-outlined text-lg">delete</span></button></div></td></tr><tr class="contact-row cursor-pointer hover:bg-surface-container-high/60 transition-colors" data-cat="Klien" data-name="PT Sinar Teknologi Digital"><td class="py-2.5 pr-2 max-w-[140px]"><div class="font-semibold text-on-surface truncate">PT Sinar Teknologi Digital</div><div class="font-body-sm text-body-sm text-on-surface-variant truncate">Bandung</div></td><td class="py-2.5 px-2 whitespace-nowrap"><span class="inline-flex items-center px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-container/15 text-primary border border-primary-container/30">Klien</span></td><td class="py-2.5 px-2 max-w-[150px]"><div class="text-on-surface font-body-sm text-body-sm truncate">+62 22 4201 9912</div><div class="text-on-surface-variant font-body-sm text-body-sm truncate">finance@sinarteknologi.id</div></td><td class="py-2.5 px-2 max-w-[100px] text-on-surface truncate">Dimas Pratama</td><td class="py-2.5 px-2 text-center"><span class="inline-flex items-center justify-center px-2 py-0.5 rounded-full font-label-md text-label-md bg-surface-container-highest text-on-surface">14</span></td><td class="py-2.5 pl-2 text-right whitespace-nowrap"><div class="inline-flex items-center justify-end gap-0.5"><button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Lihat Detail"><span class="material-symbols-outlined text-lg">visibility</span></button><button class="p-1 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" title="Edit"><span class="material-symbols-outlined text-lg">edit</span></button><button class="p-1 rounded-lg text-error/80 hover:text-error hover:bg-error-container/20 transition-colors" title="Hapus"><span class="material-symbols-outlined text-lg">delete</span></button></div></td></tr></tbody>
+</table>
+</div>
+</section>
+<!-- Right Column: Interaction History Panel -->
+<aside class="lg:col-span-5 flex flex-col gap-4 bg-surface-container/70 backdrop-blur-md border border-secondary/25 rounded-xl p-5">
+<!-- Panel Header -->
+<div class="flex items-start justify-between gap-3 pb-3 border-b border-outline-variant/40">
+<div>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Detail Interaksi Mitra</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mt-0.5" id="panel-title">Riwayat Interaksi: PT Nusantara Jaya Abadi</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">PIC: Rina Kusuma • Total 24 Dokumen Tercatat</p>
+</div>
+<button class="p-2 rounded-lg bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors" title="Ekspor Riwayat">
+<span class="material-symbols-outlined text-lg">download</span>
+</button>
+</div>
+<!-- Interaction Type Filter Tabs -->
+<div class="flex flex-wrap gap-1.5" id="interaction-tabs">
+<button class="int-tab px-2.5 py-1 rounded-lg font-label-md text-label-md bg-primary-container/20 text-primary border border-primary-container/40 transition-all" data-type="Semua">Semua</button>
+<button class="int-tab px-2.5 py-1 rounded-lg font-label-md text-label-md bg-surface-container-high/60 text-on-surface-variant border border-outline-variant/40 hover:text-on-surface transition-all" data-type="Surat Masuk">Surat Masuk</button>
+<button class="int-tab px-2.5 py-1 rounded-lg font-label-md text-label-md bg-surface-container-high/60 text-on-surface-variant border border-outline-variant/40 hover:text-on-surface transition-all" data-type="Surat Keluar">Surat Keluar</button>
+<button class="int-tab px-2.5 py-1 rounded-lg font-label-md text-label-md bg-surface-container-high/60 text-on-surface-variant border border-outline-variant/40 hover:text-on-surface transition-all" data-type="Kontrak">Kontrak</button>
+<button class="int-tab px-2.5 py-1 rounded-lg font-label-md text-label-md bg-surface-container-high/60 text-on-surface-variant border border-outline-variant/40 hover:text-on-surface transition-all" data-type="E-Faktur">E-Faktur</button>
+<button class="int-tab px-2.5 py-1 rounded-lg font-label-md text-label-md bg-surface-container-high/60 text-on-surface-variant border border-outline-variant/40 hover:text-on-surface transition-all" data-type="Berita Acara">Berita Acara</button>
+<button class="int-tab px-2.5 py-1 rounded-lg font-label-md text-label-md bg-surface-container-high/60 text-on-surface-variant border border-outline-variant/40 hover:text-on-surface transition-all" data-type="Arsip">Arsip</button>
+</div>
+<!-- Chronological Document List -->
+<div class="flex flex-col gap-3 max-h-[540px] overflow-y-auto pr-1" id="interaction-list">
+<!-- Item 1 -->
+<div class="int-item p-3.5 rounded-lg bg-surface-container-low border border-outline-variant/30 hover:border-primary-container/40 transition-all" data-type="Surat Keluar">
+<div class="flex items-center justify-between gap-2 mb-1.5">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full font-label-sm text-label-sm bg-primary-container/15 text-primary">
+<span class="material-symbols-outlined text-xs">outbox</span>
+                  Surat Keluar
+                </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">12 Mei 2025</span>
+</div>
+<h3 class="font-label-lg text-label-lg text-on-surface font-semibold">Penawaran Harga Pengadaan Paket Kemasan Q2</h3>
+<div class="flex items-center justify-between mt-2">
+<span class="font-body-sm text-body-sm text-on-surface-variant">No: 048/SK-UMKM/V/2025</span>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">Buka Dokumen</a>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/40 dark:border-outline-variant/40 mt-auto">
+<div class="w-full px-6 py-8 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 e-SURAT UMKM v3.2.1. Hak Cipta Dilindungi.</p>
+<div class="flex flex-wrap items-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Kebijakan Privasi</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Syarat &amp; Ketentuan</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Bantuan</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Kontak</a>
+</div>
+</div>
+</footer>
+</div>
+<!-- Interactive Vanilla JS -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const searchInput = document.getElementById('contact-search');
+      const catButtons = document.querySelectorAll('.cat-btn');
+      const contactRows = document.querySelectorAll('.contact-row');
+      const intTabs = document.querySelectorAll('.int-tab');
+      const intItems = document.querySelectorAll('.int-item');
+      const panelTitle = document.getElementById('panel-title');
+
+      let activeCategory = 'Semua';
+
+      function filterContacts() {
+        const query = searchInput.value.toLowerCase();
+        contactRows.forEach(row => {
+          const text = row.innerText.toLowerCase();
+          const cat = row.getAttribute('data-cat');
+          const matchesCat = activeCategory === 'Semua' || cat === activeCategory;
+          const matchesSearch = text.includes(query);
+          row.style.display = (matchesCat && matchesSearch) ? '' : 'none';
+        });
+      }
+
+      searchInput.addEventListener('input', filterContacts);
+
+      catButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-category');
+          catButtons.forEach(b => {
+            b.className = 'cat-btn px-3 py-1.5 rounded-full font-label-md text-label-md bg-surface-container-high/60 text-on-surface-variant border border-outline-variant/40 hover:text-on-surface transition-all';
+          });
+          btn.className = 'cat-btn px-3 py-1.5 rounded-full font-label-md text-label-md bg-primary-container/20 text-primary border border-primary-container/40 transition-all';
+          filterContacts();
+        });
+      });
+
+      contactRows.forEach(row => {
+        row.addEventListener('click', () => {
+          contactRows.forEach(r => {
+            r.classList.remove('bg-primary-container/10', 'border-l-2', 'border-primary-container');
+          });
+          row.classList.add('bg-primary-container/10', 'border-l-2', 'border-primary-container');
+          const name = row.getAttribute('data-name');
+          panelTitle.textContent = `Riwayat Interaksi: ${name}`;
+        });
+      });
+
+      intTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const type = tab.getAttribute('data-type');
+          intTabs.forEach(t => {
+            t.className = 'int-tab px-2.5 py-1 rounded-lg font-label-md text-label-md bg-surface-container-high/60 text-on-surface-variant border border-outline-variant/40 hover:text-on-surface transition-all';
+          });
+          tab.className = 'int-tab px-2.5 py-1 rounded-lg font-label-md text-label-md bg-primary-container/20 text-primary border border-primary-container/40 transition-all';
+
+          intItems.forEach(item => {
+            const itemType = item.getAttribute('data-type');
+            item.style.display = (type === 'Semua' || itemType === type) ? '' : 'none';
+          });
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

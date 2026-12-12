@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Manajemen Pengguna &amp; Hak Akses (RBAC) - e-SURAT UMKM v3.2.1</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#0d1321",
+            "surface-variant": "#2e3543",
+            "tertiary": "#6af7ba",
+            "primary-fixed": "#b4ebff",
+            "on-primary": "#003642",
+            "inverse-on-surface": "#2a303f",
+            "on-error-container": "#ffdad6",
+            "error": "#ffb4ab",
+            "secondary-fixed-dim": "#d0bcff",
+            "surface": "#0d1321",
+            "primary": "#a8e8ff",
+            "outline": "#859398",
+            "on-tertiary-container": "#005c3e",
+            "surface-tint": "#3cd7ff",
+            "inverse-primary": "#00677e",
+            "inverse-surface": "#dce2f5",
+            "on-tertiary-fixed": "#002113",
+            "on-tertiary": "#003824",
+            "surface-container-low": "#151c29",
+            "on-primary-container": "#00586b",
+            "primary-container": "#00d4ff",
+            "on-secondary-fixed-variant": "#5516be",
+            "tertiary-fixed-dim": "#4edea3",
+            "outline-variant": "#3c494e",
+            "on-background": "#dce2f5",
+            "tertiary-container": "#49da9f",
+            "on-error": "#690005",
+            "on-tertiary-fixed-variant": "#005236",
+            "on-secondary-container": "#c4abff",
+            "error-container": "#93000a",
+            "on-surface-variant": "#bbc9cf",
+            "on-secondary-fixed": "#23005c",
+            "primary-fixed-dim": "#3cd7ff",
+            "surface-dim": "#0d1321",
+            "surface-container-highest": "#2e3543",
+            "secondary-container": "#571bc1",
+            "secondary": "#d0bcff",
+            "surface-bright": "#333948",
+            "surface-container-lowest": "#070e1b",
+            "surface-container": "#19202d",
+            "on-secondary": "#3c0091",
+            "surface-container-high": "#232a38",
+            "on-primary-fixed": "#001f27",
+            "tertiary-fixed": "#6ffbbe",
+            "secondary-fixed": "#e9ddff",
+            "on-primary-fixed-variant": "#004e5f",
+            "on-surface": "#dce2f5"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-xl": "2rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "margin": "1.5rem"
+          },
+          "fontFamily": {
+            "headline-lg-mobile": ["Inter"],
+            "label-sm": ["Inter"],
+            "title-md": ["Inter"],
+            "label-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"]
+          },
+          "fontSize": {
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    /* Custom scrollbar for dark enterprise aesthetic */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1321;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2e3543;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3cd7ff;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-container/30 selection:text-primary min-h-screen flex">
+<!-- SideNavBar (Fixed Left) -->
+<aside class="fixed left-0 top-0 h-screen w-64 z-40 flex flex-col justify-between p-4 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/40 dark:border-outline-variant/40 backdrop-blur-md transition-transform duration-300 -translate-x-full lg:translate-x-0" id="sidebar">
+<div class="flex flex-col gap-6 overflow-y-auto pr-1">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 pt-1">
+<div class="w-9 h-9 rounded-lg bg-gradient-to-br from-primary-container to-secondary-container flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-on-primary-fixed text-[20px]">mark_email_read</span>
+</div>
+<div>
+<div class="font-title-md text-title-md font-bold text-primary dark:text-primary tracking-tight">e-SURAT UMKM</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">v3.2.1 Enterprise</div>
+</div>
+</div>
+<!-- Primary CTA -->
+<button class="w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-95 transition-all duration-150" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Buat Surat Baru</span>
+</button>
+<!-- Navigation Tabs (12 Items, 'Pengguna' Active) -->
+<nav aria-label="Menu Utama" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">inbox</span>
+<span>Surat Masuk</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">outbox</span>
+<span>Surat Keluar</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">forward_to_inbox</span>
+<span>Disposisi</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">radar</span>
+<span>Radar Tenggat</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span>Arsip Digital</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>Template Surat</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Buku Agenda</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">assessment</span>
+<span>Laporan</span>
+</a>
+<!-- Active Tab: Pengguna -->
+<a aria-current="page" class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-primary dark:text-primary font-semibold border-l-2 border-primary pl-3 bg-surface-container-high/60 active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">group</span>
+<span>Pengguna</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span>Log Aktivitas</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<!-- Sidebar Footer Profile -->
+<div class="pt-4 mt-2 border-t border-outline-variant/40 flex items-center gap-3 px-2">
+<img alt="Avatar Administrator e-SURAT" class="w-9 h-9 rounded-full object-cover border border-primary-container/40" data-alt="A professional corporate portrait avatar of an Indonesian UMKM administrator in a modern dark navy enterprise software interface, subtle cyan rim lighting on a dark slate background, clean glassmorphism aesthetic, sharp focus, high clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFtND1gduNSGmBMccHvNDpVuV-xklOdB3s52iBm_9zSRflgRsnncWr9G_MfA0GPVgbp87Z_EJJF-KKTHQcWQQbvn7k79j2cRq3bEzthhQsciqhPWmcY4pR61__PFosVVbIHH_du-I8cVWOBhAEDzqsPb8ApjJViP3Hx4TgYK0i0j17a0Dm7ejRPrYhbxVh2cfinCOPifj0JvyKECf9UDUTSoU0B69eTQLMByfFTzI"/>
+<div class="min-w-0 flex-1">
+<p class="font-label-md text-label-md text-on-surface truncate">Budi Santoso</p>
+<p class="font-body-sm text-body-sm text-primary truncate">Super Admin</p>
+</div>
+</div>
+</aside>
+<!-- Mobile Sidebar Backdrop -->
+<div class="fixed inset-0 bg-surface-container-lowest/80 backdrop-blur-sm z-30 hidden lg:hidden" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
+<!-- Main Content Wrapper -->
+<div class="flex-1 flex flex-col min-h-screen lg:ml-64 w-full">
+<!-- TopNavBar (Sticky, No Border-b per Shell Border Ban) -->
+<header class="sticky top-0 z-50 w-full bg-surface-container/80 dark:bg-surface-container/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto gap-4">
+<div class="flex items-center gap-4">
+<button aria-label="Buka Menu" class="lg:hidden p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" onclick="toggleSidebar()" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-primary tracking-tight lg:hidden">e-SURAT UMKM</span>
+<!-- TopNavBar Navigation Links -->
+<nav aria-label="Navigasi Atas" class="hidden md:flex items-center gap-6">
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Beranda</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Fitur</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Radar Tenggat</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Arsip</a>
+</nav>
+</div>
+<!-- Right Cluster: Search, Notifications, Primary Action, Avatar -->
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center relative">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3 pointer-events-none">search</span>
+<input class="w-48 md:w-56 pl-9 pr-3 py-1.5 rounded-lg bg-surface-container-lowest/80 border border-outline-variant/50 text-body-sm font-body-sm text-on-surface placeholder-on-surface-variant/70 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/50 transition-all" placeholder="Cari cepat..." type="text"/>
+</div>
+<button aria-label="Notifikasi" class="relative p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+<button class="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-lg bg-surface-container-high border border-primary-container/30 text-primary font-label-md text-label-md hover:bg-primary-container/10 transition-colors active:scale-95" type="button">
+            Masuk Admin
+          </button>
+<img alt="Avatar Admin UMKM" class="w-8 h-8 rounded-full object-cover border border-outline-variant/60" data-alt="A clean headshot avatar of an Indonesian UMKM admin user in a futuristic dark navy SaaS dashboard, illuminated by soft cyan and purple ambient light, modern corporate style, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7OVAai-94Q67H-B35gNN3eJIW1BQGFN7kwip-9rx4TAXWBZVdzHEeuzFnwP17fKeAXcDUWyJ-IlJg32IXyMYXIyFr7jE32G9tFxYgnkF-2kT8wKSuCTN7fAiazfPWd6AahpeyoaCLqGRcuceprGPqmEYc4-Haf5WxmF2tTA7sdP31FfL-8dTsiiFNJyPVuvVsUbaVTlyhvFG2kDiBMcwWHBVA7uxV28LillXxGaE"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-6 py-6 flex flex-col gap-6">
+<!-- Page Header -->
+<section class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+<div class="flex flex-col gap-2">
+<div class="flex flex-wrap items-center gap-3">
+<h1 class="font-headline-md text-headline-md text-on-surface">Manajemen Pengguna &amp; Hak Akses (RBAC)</h1>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container/30 border border-secondary/30 text-secondary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">shield_person</span>
+              Akses Khusus Super Admin
+            </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">
+            Kelola akun Super Admin, Admin, dan Staff serta pemantauan keamanan sesi
+          </p>
+</div>
+<div class="flex items-center gap-3 shrink-0">
+<button class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold shadow-sm hover:opacity-95 active:scale-95 transition-all" onclick="openAddUserModal()" type="button">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>+ Tambah Pengguna</span>
+</button>
+</div>
+</section>
+<!-- 4 Compact KPI Cards -->
+<section aria-label="Ringkasan Pengguna" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<!-- KPI 1: Total Pengguna -->
+<div class="rounded-xl bg-surface-container/70 backdrop-blur-md border border-primary-container/25 p-5 flex items-center justify-between hover:border-primary-container/50 transition-colors">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Pengguna</span>
+<span class="font-headline-md text-headline-md text-on-surface">12</span>
+<span class="font-body-sm text-body-sm text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+              Semua akun terdaftar
+            </span>
+</div>
+<div class="w-11 h-11 rounded-xl bg-primary-container/15 border border-primary-container/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">group</span>
+</div>
+</div>
+<!-- KPI 2: Super Admin -->
+<div class="rounded-xl bg-surface-container/70 backdrop-blur-md border border-secondary/25 p-5 flex items-center justify-between hover:border-secondary/50 transition-colors">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Super Admin</span>
+<span class="font-headline-md text-headline-md text-on-surface">2</span>
+<span class="font-body-sm text-body-sm text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified_user</span>
+              Kendali penuh sistem
+            </span>
+</div>
+<div class="w-11 h-11 rounded-xl bg-secondary-container/30 border border-secondary/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">admin_panel_settings</span>
+</div>
+</div>
+<!-- KPI 3: Admin -->
+<div class="rounded-xl bg-surface-container/70 backdrop-blur-md border border-primary-container/25 p-5 flex items-center justify-between hover:border-primary-container/50 transition-colors">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Admin</span>
+<span class="font-headline-md text-headline-md text-on-surface">4</span>
+<span class="font-body-sm text-body-sm text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">manage_accounts</span>
+              Operasional &amp; disposisi
+            </span>
+</div>
+<div class="w-11 h-11 rounded-xl bg-primary-container/15 border border-primary-container/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[24px]">supervisor_account</span>
+</div>
+</div>
+<!-- KPI 4: Staff -->
+<div class="rounded-xl bg-surface-container/70 backdrop-blur-md border border-tertiary/25 p-5 flex items-center justify-between hover:border-tertiary/50 transition-colors">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Staff</span>
+<span class="font-headline-md text-headline-md text-on-surface">6</span>
+<span class="font-body-sm text-body-sm text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">badge</span>
+              Input &amp; arsip surat
+            </span>
+</div>
+<div class="w-11 h-11 rounded-xl bg-tertiary-container/15 border border-tertiary/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[24px]">person</span>
+</div>
+</div>
+</section>
+<!-- Search & Role Filter Bar -->
+<section class="rounded-xl bg-surface-container/70 backdrop-blur-md border border-outline-variant/40 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<!-- Search Input -->
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">search</span>
+<input class="w-full pl-10 pr-4 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant/50 font-body-md text-body-md text-on-surface placeholder-on-surface-variant/70 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/40 transition-all" id="user-search" oninput="filterUsers()" placeholder="Cari nama, username, atau email..." type="text"/>
+</div>
+<!-- Role Filter Pills -->
+<div aria-label="Filter Peran" class="flex flex-wrap items-center gap-2" role="group">
+<button class="role-filter-btn px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-primary-container/20 text-primary border border-primary-container/40 transition-all" data-role="Semua" onclick="setRoleFilter('Semua')" type="button">
+            Semua
+          </button>
+<button class="role-filter-btn px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-high/60 text-on-surface-variant border border-outline-variant/40 hover:text-on-surface transition-all" data-role="Super Admin" onclick="setRoleFilter('Super Admin')" type="button">
+            Super Admin
+          </button>
+<button class="role-filter-btn px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-high/60 text-on-surface-variant border border-outline-variant/40 hover:text-on-surface transition-all" data-role="Admin" onclick="setRoleFilter('Admin')" type="button">
+            Admin
+          </button>
+<button class="role-filter-btn px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-high/60 text-on-surface-variant border border-outline-variant/40 hover:text-on-surface transition-all" data-role="Staff" onclick="setRoleFilter('Staff')" type="button">
+            Staff
+          </button>
+</div>
+</section>
+<!-- User List Table (Glassmorphism Card) -->
+<section class="rounded-xl bg-surface-container/70 backdrop-blur-md border border-primary-container/25 overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/40 bg-surface-container-low/80">
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant">Nama &amp; Username</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant">Email</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant">Peran</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant">Status Akun</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant">Aktivitas Terakhir</th>
+<th class="py-3.5 px-5 font-label-md text-label-md text-on-surface-variant text-right">Aksi</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/25" id="user-table-body">
+<!-- Row 1: Super Admin, Aktif -->
+<tr class="user-row hover:bg-surface-container-high/50 transition-colors" data-email="budi.santoso@umkm-nusantara.id" data-name="Budi Santoso" data-role="Super Admin" data-username="budi.santoso">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-container/40 border border-secondary/40 flex items-center justify-center font-label-md text-label-md text-secondary shrink-0">BS</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Budi Santoso</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">@budi.santoso</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant">budi.santoso@umkm-nusantara.id</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/30 border border-secondary/30 text-secondary font-label-sm text-label-sm">
+                    Super Admin
+                  </span>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container/15 border border-tertiary/30 text-tertiary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                    Aktif
+                  </span>
+</td>
+<td class="py-4 px-5 font-body-sm text-body-sm text-on-surface-variant">Hari ini, 09:42 WIB</td>
+<td class="py-4 px-5 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors" title="Edit Pengguna" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-highest transition-colors" title="Reset Password" type="button">
+<span class="material-symbols-outlined text-[18px]">lock_reset</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" title="Hapus Pengguna" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Admin, Aktif -->
+<tr class="user-row hover:bg-surface-container-high/50 transition-colors" data-email="siti.rahma@umkm-nusantara.id" data-name="Siti Rahmawati" data-role="Admin" data-username="siti.rahma">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-container/20 border border-primary-container/40 flex items-center justify-center font-label-md text-label-md text-primary shrink-0">SR</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Siti Rahmawati</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">@siti.rahma</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant">siti.rahma@umkm-nusantara.id</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary font-label-sm text-label-sm">
+                    Admin
+                  </span>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container/15 border border-tertiary/30 text-tertiary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                    Aktif
+                  </span>
+</td>
+<td class="py-4 px-5 font-body-sm text-body-sm text-on-surface-variant">Hari ini, 08:15 WIB</td>
+<td class="py-4 px-5 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors" title="Edit Pengguna" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-highest transition-colors" title="Reset Password" type="button">
+<span class="material-symbols-outlined text-[18px]">lock_reset</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" title="Hapus Pengguna" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Staff, Terkunci 15 Menit -->
+<tr class="user-row hover:bg-surface-container-high/50 transition-colors" data-email="andi.wijaya@umkm-nusantara.id" data-name="Andi Wijaya" data-role="Staff" data-username="andi.wijaya">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-tertiary-container/20 border border-tertiary/40 flex items-center justify-center font-label-md text-label-md text-tertiary shrink-0">AW</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Andi Wijaya</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">@andi.wijaya</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant">andi.wijaya@umkm-nusantara.id</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container/15 border border-tertiary/30 text-tertiary font-label-sm text-label-sm">
+                    Staff
+                  </span>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/30 border border-error/40 text-error font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[13px]">lock_clock</span>
+                    Terkunci 15 Menit
+                  </span>
+</td>
+<td class="py-4 px-5 font-body-sm text-body-sm text-on-surface-variant">Kemarin, 17:30 WIB</td>
+<td class="py-4 px-5 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors" title="Edit Pengguna" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-highest transition-colors" title="Reset Password" type="button">
+<span class="material-symbols-outlined text-[18px]">lock_reset</span>
+</button>
+<button class="p-1.5 rounded-lg text-primary hover:bg-primary-container/20 transition-colors" title="Buka Kunci Akun" type="button">
+<span class="material-symbols-outlined text-[18px]">lock_open</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Admin, Aktif -->
+<tr class="user-row hover:bg-surface-container-high/50 transition-colors" data-email="dewi.lestari@umkm-nusantara.id" data-name="Dewi Lestari" data-role="Admin" data-username="dewi.lestari">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-container/20 border border-primary-container/40 flex items-center justify-center font-label-md text-label-md text-primary shrink-0">DL</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Dewi Lestari</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">@dewi.lestari</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant">dewi.lestari@umkm-nusantara.id</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container/15 border border-primary-container/30 text-primary font-label-sm text-label-sm">
+                    Admin
+                  </span>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container/15 border border-tertiary/30 text-tertiary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                    Aktif
+                  </span>
+</td>
+<td class="py-4 px-5 font-body-sm text-body-sm text-on-surface-variant">12 Mei 2025, 14:10 WIB</td>
+<td class="py-4 px-5 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors" title="Edit Pengguna" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-highest transition-colors" title="Reset Password" type="button">
+<span class="material-symbols-outlined text-[18px]">lock_reset</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" title="Hapus Pengguna" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Staff, Aktif -->
+<tr class="user-row hover:bg-surface-container-high/50 transition-colors" data-email="rizky.pratama@umkm-nusantara.id" data-name="Rizky Pratama" data-role="Staff" data-username="rizky.pratama">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-tertiary-container/20 border border-tertiary/40 flex items-center justify-center font-label-md text-label-md text-tertiary shrink-0">RP</div>
+<div>
+<div class="font-title-md text-title-md text-on-surface">Rizky Pratama</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">@rizky.pratama</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-5 font-body-md text-body-md text-on-surface-variant">rizky.pratama@umkm-nusantara.id</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container/15 border border-tertiary/30 text-tertiary font-label-sm text-label-sm">
+                    Staff
+                  </span>
+</td>
+<td class="py-4 px-5">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary-container/15 border border-tertiary/30 text-tertiary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+                    Aktif
+                  </span>
+</td>
+<td class="py-4 px-5 font-body-sm text-body-sm text-on-surface-variant">11 Mei 2025, 11:05 WIB</td>
+<td class="py-4 px-5 text-right">
+<div class="inline-flex items-center gap-1.5">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-highest transition-colors" title="Edit Pengguna" type="button">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-secondary hover:bg-surface-container-highest transition-colors" title="Reset Password" type="button">
+<span class="material-symbols-outlined text-[18px]">lock_reset</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" title="Hapus Pengguna" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination Info -->
+<div class="px-5 py-3.5 border-t border-outline-variant/40 bg-surface-container-low/60 flex flex-col sm:flex-row items-center justify-between gap-3">
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="table-count">Menampilkan 5 dari 12 pengguna</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 rounded-lg bg-surface-container-high border border-outline-variant/40 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" type="button">Sebelumnya</button>
+<button class="px-3 py-1 rounded-lg bg-primary-container/20 border border-primary-container/40 font-label-md text-label-md text-primary" type="button">1</button>
+<button class="px-3 py-1 rounded-lg bg-surface-container-high border border-outline-variant/40 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" type="button">2</button>
+<button class="px-3 py-1 rounded-lg bg-surface-container-high border border-outline-variant/40 font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors" type="button">Berikutnya</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/40 dark:border-outline-variant/40 mt-auto">
+<div class="w-full px-6 py-8 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2025 e-SURAT UMKM v3.2.1. Hak Cipta Dilindungi.</p>
+<nav aria-label="Tautan Footer" class="flex flex-wrap items-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Kebijakan Privasi</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Syarat &amp; Ketentuan</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Bantuan</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Kontak</a>
+</nav>
+</div>
+</footer>
+</div>
+<!-- Add User Modal (Lightweight Interactive Dialog) -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-surface-container-lowest/80 backdrop-blur-sm p-4" id="add-user-modal">
+<div class="w-full max-w-md rounded-xl bg-surface-container border border-primary-container/30 p-6 shadow-xl flex flex-col gap-5">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Tambah Pengguna Baru</h2>
+<button class="p-1 rounded-lg text-on-surface-variant hover:text-on-surface" onclick="closeAddUserModal()" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<form class="flex flex-col gap-4" onsubmit="event.preventDefault(); closeAddUserModal();">
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Nama Lengkap</label>
+<input class="w-full px-3.5 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant/50 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container" placeholder="Contoh: Ahmad Fauzi" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Username</label>
+<input class="w-full px-3.5 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant/50 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container" placeholder="ahmad.fauzi" required="" type="text"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Email</label>
+<input class="w-full px-3.5 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant/50 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container" placeholder="ahmad.fauzi@umkm-nusantara.id" required="" type="email"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface-variant">Peran (RBAC)</label>
+<select class="w-full px-3.5 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant/50 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container">
+<option value="Staff">Staff</option>
+<option value="Admin">Admin</option>
+<option value="Super Admin">Super Admin</option>
+</select>
+</div>
+<div class="flex items-center justify-end gap-3 pt-2">
+<button class="px-4 py-2 rounded-lg bg-surface-container-high border border-outline-variant/40 font-label-md text-label-md text-on-surface-variant hover:text-on-surface" onclick="closeAddUserModal()" type="button">Batal</button>
+<button class="px-4 py-2 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-fixed font-label-md text-label-md font-semibold" type="submit">Simpan Pengguna</button>
+</div>
+</form>
+</div>
+</div>
+<script>
+    let activeRole = 'Semua';
+
+    function toggleSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      sidebar.classList.toggle('-translate-x-full');
+      backdrop.classList.toggle('hidden');
+    }
+
+    function setRoleFilter(role) {
+      activeRole = role;
+      document.querySelectorAll('.role-filter-btn').forEach(btn => {
+        if (btn.dataset.role === role) {
+          btn.className = 'role-filter-btn px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-primary-container/20 text-primary border border-primary-container/40 transition-all';
+        } else {
+          btn.className = 'role-filter-btn px-3.5 py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-high/60 text-on-surface-variant border border-outline-variant/40 hover:text-on-surface transition-all';
+        }
+      });
+      filterUsers();
+    }
+
+    function filterUsers() {
+      const query = document.getElementById('user-search').value.toLowerCase().trim();
+      const rows = document.querySelectorAll('.user-row');
+      let visibleCount = 0;
+
+      rows.forEach(row => {
+        const name = row.dataset.name.toLowerCase();
+        const username = row.dataset.username.toLowerCase();
+        const email = row.dataset.email.toLowerCase();
+        const role = row.dataset.role;
+
+        const matchesSearch = !query || name.includes(query) || username.includes(query) || email.includes(query);
+        const matchesRole = activeRole === 'Semua' || role === activeRole;
+
+        if (matchesSearch && matchesRole) {
+          row.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          row.classList.add('hidden');
+        }
+      });
+
+      document.getElementById('table-count').textContent = `Menampilkan ${visibleCount} dari 12 pengguna`;
+    }
+
+    function openAddUserModal() {
+      const modal = document.getElementById('add-user-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAddUserModal() {
+      const modal = document.getElementById('add-user-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+</body></html>

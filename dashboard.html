@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin - e-SURAT UMKM v3.2.1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="components.css">
+  <style>
+    body { background-color: var(--background); }
+
+    /* Ambient Background Glows */
+    .bg-glows {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .glow-1 {
+      position: absolute;
+      top: -160px;
+      left: -160px;
+      width: 24rem;
+      height: 24rem;
+      border-radius: 50%;
+      background-color: rgba(0, 212, 255, 0.1);
+      filter: blur(96px);
+    }
+
+    .glow-2 {
+      position: absolute;
+      top: 33%;
+      right: -128px;
+      width: 24rem;
+      height: 24rem;
+      border-radius: 50%;
+      background-color: rgba(87, 27, 193, 0.15);
+      filter: blur(96px);
+    }
+
+    main {
+      margin-left: 14rem;
+      padding-top: 80px;
+      min-height: 100vh;
+      background-color: var(--background);
+      position: relative;
+      z-index: 10;
+    }
+
+    @media (max-width: 1023px) {
+      main { margin-left: 0; }
+    }
+
+    .content {
+      padding: var(--space-xl);
+      max-width: 1920px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: var(--text-label-md);
+      color: var(--on-surface-variant);
+    }
+
+    .breadcrumb-active {
+      color: var(--primary);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .page-title {
+      font-size: var(--text-headline-sm);
+      font-weight: var(--font-weight-bold);
+      color: var(--on-surface);
+      margin-top: var(--space-md);
+    }
+
+    /* Quick Actions */
+    .quick-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--radius-md);
+      border: none;
+      font-weight: var(--font-weight-semibold);
+      cursor: pointer;
+      transition: all var(--transition-std);
+      text-decoration: none;
+    }
+
+    .action-btn-primary {
+      background: linear-gradient(135deg, var(--primary-container), var(--secondary-container));
+      color: var(--on-primary-fixed);
+      box-shadow: 0 0 24px rgba(0, 212, 255, 0.16);
+    }
+
+    .action-btn-primary:hover {
+      filter: brightness(1.1);
+    }
+
+    .action-btn-secondary {
+      background-color: rgba(25, 32, 45, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(60, 73, 78, 0.3);
+      color: var(--on-surface);
+    }
+
+    .action-btn-secondary:hover {
+      border-color: var(--primary-container);
+      color: var(--primary);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: var(--space-md);
+    }
+
+    .kpi-item {
+      padding: var(--space-lg);
+      background-color: rgba(25, 32, 45, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(60, 73, 78, 0.3);
+      border-radius: var(--radius-md);
+      transition: all var(--transition-std);
+    }
+
+    .kpi-item:hover {
+      border-color: rgba(0, 212, 255, 0.4);
+      box-shadow: 0 0 24px rgba(0, 212, 255, 0.1);
+    }
+
+    .kpi-icon {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: var(--space-md);
+      font-size: 1.25rem;
+    }
+
+    .kpi-value {
+      font-size: var(--text-headline-md);
+      font-weight: var(--font-weight-bold);
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .kpi-label {
+      font-size: var(--text-body-sm);
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-md);
+      background-color: rgba(106, 247, 186, 0.15);
+      color: var(--tertiary);
+      border-radius: var(--radius-full);
+      font-size: var(--text-label-sm);
+      margin-top: var(--space-md);
+    }
+
+    /* Chart Section */
+    .chart-section {
+      padding: var(--space-xl);
+      background-color: rgba(25, 32, 45, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(60, 73, 78, 0.3);
+      border-radius: var(--radius-md);
+      box-shadow: 0 0 24px rgba(0, 212, 255, 0.1);
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .chart-title {
+      font-size: var(--text-title-md);
+      font-weight: var(--font-weight-semibold);
+      color: var(--on-surface);
+    }
+
+    .chart-subtitle {
+      font-size: var(--text-body-sm);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: var(--space-xl);
+      flex-wrap: wrap;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      font-size: var(--text-label-md);
+      color: var(--on-surface-variant);
+    }
+
+    .legend-dot {
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 50%;
+    }
+
+    .chart-container {
+      width: 100%;
+      height: 16rem;
+      position: relative;
+    }
+
+    /* Two Column Layout */
+    .two-col-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+    }
+
+    @media (max-width: 1023px) {
+      .two-col-layout { grid-template-columns: 1fr; }
+    }
+
+    /* Penjadwalan Section */
+    .schedule-section {
+      padding: var(--space-xl);
+      background-color: rgba(25, 32, 45, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(60, 73, 78, 0.3);
+      border-radius: var(--radius-md);
+    }
+
+    .schedule-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: var(--space-lg);
+      border-bottom: 1px solid rgba(60, 73, 78, 0.2);
+      transition: background-color var(--transition-std);
+    }
+
+    .schedule-item:last-child { border-bottom: none; }
+
+    .schedule-item:hover {
+      background-color: rgba(0, 212, 255, 0.05);
+    }
+
+    .schedule-avatar {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: var(--font-weight-bold);
+      font-size: var(--text-label-lg);
+      border: 1px solid rgba(60, 73, 78, 0.5);
+      margin-right: var(--space-md);
+    }
+
+    .schedule-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .schedule-title {
+      font-size: var(--text-body-md);
+      font-weight: var(--font-weight-semibold);
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+
+    .schedule-time {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: var(--text-body-sm);
+      color: var(--on-surface-variant);
+    }
+
+    .schedule-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: var(--space-xs) var(--space-md);
+      background-color: rgba(0, 212, 255, 0.15);
+      color: var(--primary);
+      border-radius: var(--radius-full);
+      font-size: var(--text-label-sm);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Radar Tenggat Section */
+    .radar-section {
+      padding: var(--space-xl);
+      background-color: rgba(25, 32, 45, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 180, 171, 0.3);
+      border-radius: var(--radius-md);
+      box-shadow: 0 0 24px rgba(255, 180, 171, 0.1);
+    }
+
+    .radar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: var(--space-lg);
+    }
+
+    .radar-title {
+      font-size: var(--text-title-md);
+      font-weight: var(--font-weight-semibold);
+      color: var(--on-surface);
+    }
+
+    .radar-badge {
+      display: inline-flex;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      border-radius: var(--radius-full);
+      font-size: var(--text-label-sm);
+    }
+
+    .radar-item {
+      padding: var(--space-lg);
+      background-color: rgba(21, 28, 41, 0.9);
+      border: 1px solid rgba(255, 180, 171, 0.4);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--space-md);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .radar-item:last-child { margin-bottom: 0; }
+
+    .radar-item-info { flex: 1; }
+
+    .radar-item-status {
+      display: inline-flex;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--error-container);
+      color: var(--on-error-container);
+      border-radius: var(--radius-sm);
+      font-size: var(--text-label-sm);
+      margin-bottom: var(--space-xs);
+    }
+
+    .radar-item-title {
+      font-size: var(--text-body-md);
+      font-weight: var(--font-weight-semibold);
+      color: var(--on-surface);
+    }
+
+    .radar-item-time {
+      font-size: var(--text-label-sm);
+      color: var(--error);
+      margin-top: var(--space-xs);
+    }
+
+    .radar-view-btn {
+      padding: var(--space-md) var(--space-lg);
+      background-color: var(--surface-container-high);
+      color: var(--primary);
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all var(--transition-std);
+      font-weight: var(--font-weight-semibold);
+    }
+
+    .radar-view-btn:hover {
+      background-color: var(--primary-container);
+      color: var(--on-primary-fixed);
+    }
+
+    footer {
+      background-color: var(--surface-container-lowest);
+      border-top: 1px solid rgba(60, 73, 78, 0.4);
+      padding: var(--space-xl);
+      text-align: center;
+      font-size: var(--text-body-sm);
+      color: var(--on-surface-variant);
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glows">
+    <div class="glow-1"></div>
+    <div class="glow-2"></div>
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <a href="/" class="sidebar-logo">
+        <div class="sidebar-logo-icon">
+          <span class="material-symbols-outlined">mark_email_read</span>
+        </div>
+        <div class="sidebar-logo-text">
+          <h3>e-SURAT</h3>
+          <p>v3.2.1 Enterprise</p>
+        </div>
+      </a>
+    </div>
+
+    <button class="btn btn-primary" style="margin: var(--space-lg) var(--space-md); width: calc(100% - 2 * var(--space-md));">
+      <span class="material-symbols-outlined">add_circle</span>
+      <span>Buat Surat</span>
+    </button>
+
+    <nav class="sidebar-nav">
+      <li class="sidebar-nav-item">
+        <a href="/dashboard" class="sidebar-nav-link active">
+          <span class="material-symbols-outlined">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+      </li>
+      <li class="sidebar-nav-item">
+        <a href="/surat-masuk" class="sidebar-nav-link">
+          <span class="material-symbols-outlined">inbox</span>
+          <span>Surat Masuk</span>
+        </a>
+      </li>
+      <li class="sidebar-nav-item">
+        <a href="/surat-keluar" class="sidebar-nav-link">
+          <span class="material-symbols-outlined">outbox</span>
+          <span>Surat Keluar</span>
+        </a>
+      </li>
+      <li class="sidebar-nav-item">
+        <a href="/kontrak-keluar" class="sidebar-nav-link">
+          <span class="material-symbols-outlined">contract_edit</span>
+          <span>Kontrak Keluar</span>
+        </a>
+      </li>
+      <li class="sidebar-nav-item">
+        <a href="/kontrak-masuk" class="sidebar-nav-link">
+          <span class="material-symbols-outlined">assignment_turned_in</span>
+          <span>Kontrak Masuk</span>
+        </a>
+      </li>
+      <li class="sidebar-nav-item">
+        <a href="/e-faktur" class="sidebar-nav-link">
+          <span class="material-symbols-outlined">receipt_long</span>
+          <span>E-Faktur</span>
+        </a>
+      </li>
+      <li class="sidebar-nav-item">
+        <a href="/berita-acara" class="sidebar-nav-link">
+          <span class="material-symbols-outlined">description</span>
+          <span>Berita Acara</span>
+        </a>
+      </li>
+      <li class="sidebar-nav-item">
+        <a href="/arsip" class="sidebar-nav-link">
+          <span class="material-symbols-outlined">inventory_2</span>
+          <span>Arsip Penting</span>
+        </a>
+      </li>
+      <li class="sidebar-nav-item">
+        <a href="/crm" class="sidebar-nav-link">
+          <span class="material-symbols-outlined">contacts</span>
+          <span>CRM Kontak</span>
+        </a>
+      </li>
+      <li class="sidebar-nav-item">
+        <a href="/laporan" class="sidebar-nav-link">
+          <span class="material-symbols-outlined">assessment</span>
+          <span>Laporan & Ekspor</span>
+        </a>
+      </li>
+      <li class="sidebar-nav-item">
+        <a href="/radar-tenggat" class="sidebar-nav-link">
+          <span class="material-symbols-outlined">radar</span>
+          <span>Radar Tenggat</span>
+          <span class="badge badge-danger" style="margin-left: auto; font-size: 0.75rem;">5</span>
+        </a>
+      </li>
+      <li class="sidebar-nav-item">
+        <a href="/pengaturan" class="sidebar-nav-link">
+          <span class="material-symbols-outlined">settings</span>
+          <span>Pengaturan</span>
+        </a>
+      </li>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a href="#logout" class="sidebar-nav-link" style="color: var(--error);">
+        <span class="material-symbols-outlined">logout</span>
+        <span>Logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <button class="btn-icon hidden-desktop" onclick="toggleSidebar()">
+        <span class="material-symbols-outlined">menu</span>
+      </button>
+
+      <div class="flex gap-md" style="flex: 1;">
+        <div class="breadcrumb">
+          <span>e-SURAT UMKM</span>
+          <span class="material-symbols-outlined" style="font-size: 1rem;">chevron_right</span>
+          <span class="breadcrumb-active">Dashboard</span>
+        </div>
+      </div>
+
+      <div class="navbar-actions">
+        <button class="btn-icon" aria-label="Notifikasi">
+          <span class="material-symbols-outlined">notifications</span>
+          <span style="position: absolute; top: 0.375rem; right: 0.375rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; background-color: var(--error); display: flex; align-items: center; justify-content: center; font-size: var(--text-label-sm); color: var(--on-error-container);">3</span>
+        </button>
+
+        <div style="display: flex; align-items: center; gap: var(--space-md); padding: var(--space-xs) var(--space-md); background-color: rgba(25, 32, 45, 0.7); border: 1px solid rgba(60, 73, 78, 0.4); border-radius: var(--radius-full); cursor: pointer;" onclick="toggleUserMenu()">
+          <div style="width: 2rem; height: 2rem; border-radius: 50%; background: linear-gradient(135deg, var(--primary-container), var(--secondary-container)); display: flex; align-items: center; justify-content: center; color: white; font-weight: var(--font-weight-bold); font-size: var(--text-label-lg);">PA</div>
+          <div style="display: none; text-align: left;">
+            <div style="font-size: var(--text-label-md); font-weight: var(--font-weight-semibold); color: var(--on-surface);">Admin PT ABC</div>
+            <div style="font-size: var(--text-label-sm); color: var(--on-surface-variant);">Super Admin</div>
+          </div>
+          <span class="material-symbols-outlined">expand_more</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <div class="content">
+      <!-- Page Header -->
+      <div>
+        <div class="breadcrumb">
+          <span>e-SURAT UMKM</span>
+          <span class="material-symbols-outlined" style="font-size: 1rem;">chevron_right</span>
+          <span class="breadcrumb-active">Dashboard</span>
+        </div>
+        <h1 class="page-title">Selamat Datang, PT ABC!</h1>
+      </div>
+
+      <!-- Quick Actions -->
+      <section>
+        <div class="quick-actions">
+          <button class="action-btn action-btn-primary">
+            <span class="material-symbols-outlined">add</span>
+            <span>Tambah Surat Masuk</span>
+          </button>
+          <button class="action-btn action-btn-secondary">
+            <span class="material-symbols-outlined" style="color: var(--primary);">send</span>
+            <span>Terbitkan Surat Keluar</span>
+          </button>
+          <button class="action-btn action-btn-secondary">
+            <span class="material-symbols-outlined" style="color: var(--secondary);">upload_file</span>
+            <span>Upload E-Faktur</span>
+          </button>
+          <button class="action-btn action-btn-secondary">
+            <span class="material-symbols-outlined" style="color: var(--primary);">post_add</span>
+            <span>Input Kontrak</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- KPI Cards -->
+      <section>
+        <div class="kpi-grid">
+          <div class="kpi-item">
+            <div class="kpi-icon" style="background-color: rgba(0, 212, 255, 0.15); color: var(--primary);">
+              <span class="material-symbols-outlined">inbox</span>
+            </div>
+            <div class="kpi-value">142</div>
+            <div class="kpi-label">Total Surat Masuk</div>
+            <div class="kpi-badge">
+              <span class="material-symbols-outlined" style="font-size: 1rem;">trending_up</span>
+              <span>+12%</span>
+            </div>
+          </div>
+
+          <div class="kpi-item">
+            <div class="kpi-icon" style="background-color: rgba(208, 188, 255, 0.25); color: var(--secondary);">
+              <span class="material-symbols-outlined">outbox</span>
+            </div>
+            <div class="kpi-value">87</div>
+            <div class="kpi-label">Surat Keluar Terbit</div>
+            <div class="kpi-badge" style="background-color: rgba(208, 188, 255, 0.15); color: var(--secondary);">
+              <span class="material-symbols-outlined" style="font-size: 1rem;">trending_up</span>
+              <span>+8%</span>
+            </div>
+          </div>
+
+          <div class="kpi-item">
+            <div class="kpi-icon" style="background-color: rgba(0, 212, 255, 0.15); color: var(--primary);">
+              <span class="material-symbols-outlined">contract_edit</span>
+            </div>
+            <div class="kpi-value">15</div>
+            <div class="kpi-label">Kontrak Keluar Aktif</div>
+            <div class="kpi-badge">
+              <span class="material-symbols-outlined" style="font-size: 1rem;">trending_up</span>
+              <span>+2</span>
+            </div>
+          </div>
+
+          <div class="kpi-item">
+            <div class="kpi-icon" style="background-color: rgba(208, 188, 255, 0.25); color: var(--secondary);">
+              <span class="material-symbols-outlined">assignment_turned_in</span>
+            </div>
+            <div class="kpi-value">8</div>
+            <div class="kpi-label">Kontrak Masuk Aktif</div>
+            <div class="kpi-badge" style="background-color: rgba(208, 188, 255, 0.15); color: var(--secondary);">
+              <span class="material-symbols-outlined" style="font-size: 1rem;">trending_up</span>
+              <span>+1</span>
+            </div>
+          </div>
+
+          <div class="kpi-item" style="border-color: rgba(255, 180, 171, 0.4);">
+            <div class="kpi-icon" style="background-color: rgba(255, 180, 171, 0.2); color: var(--error);">
+              <span class="material-symbols-outlined">radar</span>
+            </div>
+            <div class="kpi-value" style="color: var(--error);">5 H-7</div>
+            <div class="kpi-label">Radar Tenggat Alert</div>
+            <div class="kpi-badge" style="background-color: var(--error-container); color: var(--on-error-container);">
+              <span class="material-symbols-outlined" style="font-size: 1rem;">warning</span>
+              <span>Darurat</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chart Section -->
+      <section class="chart-section">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Tren Surat Masuk vs Keluar (7 Hari)</div>
+            <div class="chart-subtitle">Perbandingan volume korespondensi harian PT ABC</div>
+          </div>
+          <div class="chart-legend">
+            <div class="legend-item">
+              <div class="legend-dot" style="background-color: var(--primary-container);"></div>
+              <span>Surat Masuk</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background-color: var(--secondary);"></div>
+              <span>Surat Keluar</span>
+            </div>
+          </div>
+        </div>
+        <div class="chart-container">
+          <svg style="width: 100%; height: 100%;" viewBox="0 0 800 220" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="cyanArea" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="purpleArea" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#d0bcff" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#d0bcff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid Lines -->
+            <line x1="40" x2="780" y1="20" y2="20" stroke="#3c494e" stroke-dasharray="4 4" opacity="0.35"/>
+            <line x1="40" x2="780" y1="70" y2="70" stroke="#3c494e" stroke-dasharray="4 4" opacity="0.35"/>
+            <line x1="40" x2="780" y1="120" y2="120" stroke="#3c494e" stroke-dasharray="4 4" opacity="0.35"/>
+            <line x1="40" x2="780" y1="170" y2="170" stroke="#3c494e" opacity="0.35"/>
+            <!-- Y-Axis Labels -->
+            <text x="10" y="24" font-family="Inter" font-size="11" fill="#bbc9cf">30</text>
+            <text x="10" y="74" font-family="Inter" font-size="11" fill="#bbc9cf">20</text>
+            <text x="10" y="124" font-family="Inter" font-size="11" fill="#bbc9cf">10</text>
+            <text x="16" y="174" font-family="Inter" font-size="11" fill="#bbc9cf">0</text>
+            <!-- Cyan Area (Surat Masuk) -->
+            <path d="M 60 120 L 175 85 L 290 100 L 405 55 L 520 75 L 635 40 L 750 60 L 750 170 L 60 170 Z" fill="url(#cyanArea)"/>
+            <path d="M 60 120 L 175 85 L 290 100 L 405 55 L 520 75 L 635 40 L 750 60" stroke="#00d4ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- Purple Area (Surat Keluar) -->
+            <path d="M 60 140 L 175 115 L 290 125 L 405 90 L 520 105 L 635 80 L 750 95 L 750 170 L 60 170 Z" fill="url(#purpleArea)"/>
+            <path d="M 60 140 L 175 115 L 290 125 L 405 90 L 520 105 L 635 80 L 750 95" stroke="#d0bcff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- Data Points -->
+            <circle cx="60" cy="120" r="4.5" fill="#0d1321" stroke="#00d4ff" stroke-width="2.5"/>
+            <circle cx="175" cy="85" r="4.5" fill="#0d1321" stroke="#00d4ff" stroke-width="2.5"/>
+            <circle cx="290" cy="100" r="4.5" fill="#0d1321" stroke="#00d4ff" stroke-width="2.5"/>
+            <circle cx="405" cy="55" r="4.5" fill="#0d1321" stroke="#00d4ff" stroke-width="2.5"/>
+            <circle cx="520" cy="75" r="4.5" fill="#0d1321" stroke="#00d4ff" stroke-width="2.5"/>
+            <circle cx="635" cy="40" r="5.5" fill="#00d4ff" stroke="#a8e8ff" stroke-width="2"/>
+            <circle cx="750" cy="60" r="4.5" fill="#0d1321" stroke="#00d4ff" stroke-width="2.5"/>
+            <!-- X-Axis Labels -->
+            <text x="50" y="198" font-family="Inter" font-size="12" fill="#bbc9cf">Sen</text>
+            <text x="165" y="198" font-family="Inter" font-size="12" fill="#bbc9cf">Sel</text>
+            <text x="278" y="198" font-family="Inter" font-size="12" fill="#bbc9cf">Rab</text>
+            <text x="393" y="198" font-family="Inter" font-size="12" fill="#bbc9cf">Kam</text>
+            <text x="508" y="198" font-family="Inter" font-size="12" fill="#bbc9cf">Jum</text>
+            <text x="623" y="198" font-family="Inter" font-size="12" fill="#a8e8ff" font-weight="600">Sab</text>
+            <text x="738" y="198" font-family="Inter" font-size="12" fill="#bbc9cf">Min</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Two Column: Penjadwalan & Radar -->
+      <section class="two-col-layout">
+        <!-- Penjadwalan -->
+        <div class="schedule-section">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-lg);">
+            <div style="display: flex; align-items: center; gap: var(--space-md);">
+              <span class="material-symbols-outlined" style="color: var(--primary);">schedule_send</span>
+              <div class="chart-title">Penjadwalan Otomatis</div>
+            </div>
+            <a href="#" style="font-size: var(--text-label-md); color: var(--primary); text-decoration: none;">Lihat Semua</a>
+          </div>
+
+          <div class="schedule-item">
+            <div class="schedule-avatar" style="background-color: rgba(0, 212, 255, 0.2); color: var(--primary);">BS</div>
+            <div class="schedule-info">
+              <div class="schedule-title">Pengiriman Invoice & E-Faktur #INV-2025/089 ke PT Sinar Jaya</div>
+              <div class="schedule-time">
+                <span class="material-symbols-outlined">schedule</span>
+                <span>Hari ini, 14:00 WIB</span>
+              </div>
+            </div>
+            <span class="schedule-badge">Terjadwal</span>
+          </div>
+
+          <div class="schedule-item">
+            <div class="schedule-avatar" style="background-color: rgba(208, 188, 255, 0.3); color: var(--secondary);">DR</div>
+            <div class="schedule-info">
+              <div class="schedule-title">Pengingat Perpanjangan Kontrak Vendor Logistik</div>
+              <div class="schedule-time">
+                <span class="material-symbols-outlined">schedule</span>
+                <span>Besok, 09:00 WIB</span>
+              </div>
+            </div>
+            <span class="schedule-badge" style="background-color: rgba(106, 247, 186, 0.15); color: var(--tertiary);">Aktif</span>
+          </div>
+
+          <div class="schedule-item">
+            <div class="schedule-avatar" style="background-color: rgba(0, 212, 255, 0.2); color: var(--primary);">AN</div>
+            <div class="schedule-info">
+              <div class="schedule-title">Rekapitulasi Surat Keluar Bulanan ke Direksi</div>
+              <div class="schedule-time">
+                <span class="material-symbols-outlined">schedule</span>
+                <span>28 Mei 2025, 17:00 WIB</span>
+              </div>
+            </div>
+            <span class="schedule-badge" style="background-color: var(--surface-container-high); color: var(--on-surface-variant);">Menunggu</span>
+          </div>
+
+          <div class="schedule-item">
+            <div class="schedule-avatar" style="background-color: rgba(106, 247, 186, 0.15); color: var(--tertiary);">MK</div>
+            <div class="schedule-info">
+              <div class="schedule-title">Arsip Otomatis Berita Acara Serah Terima Barang</div>
+              <div class="schedule-time">
+                <span class="material-symbols-outlined">schedule</span>
+                <span>Kemarin, 16:30 WIB</span>
+              </div>
+            </div>
+            <span class="schedule-badge" style="background-color: rgba(106, 247, 186, 0.15); color: var(--tertiary);">Terkirim</span>
+          </div>
+        </div>
+
+        <!-- Radar Tenggat -->
+        <div class="radar-section">
+          <div class="radar-header">
+            <div>
+              <div class="radar-title">Radar Tenggat (H-7 Darurat)</div>
+            </div>
+            <span class="radar-badge">5 Mendesak</span>
+          </div>
+
+          <div class="radar-item">
+            <div class="radar-item-info">
+              <div class="radar-item-status">H-7</div>
+              <div class="radar-item-title">Kontrak Sewa Gudang Utama (PT Gudang Nusantara)</div>
+              <div class="radar-item-time">Jatuh Tempo: 2 Hari Lagi</div>
+            </div>
+            <button class="radar-view-btn">View</button>
+          </div>
+
+          <div class="radar-item">
+            <div class="radar-item-info">
+              <div class="radar-item-status">H-7</div>
+              <div class="radar-item-title">Pelaporan E-Faktur Masa Pajak Mei 2025</div>
+              <div class="radar-item-time">Jatuh Tempo: 5 Hari Lagi</div>
+            </div>
+            <button class="radar-view-btn">View</button>
+          </div>
+
+          <div class="radar-item" style="border-color: rgba(208, 188, 255, 0.4);">
+            <div class="radar-item-info">
+              <div class="radar-item-status" style="background-color: rgba(208, 188, 255, 0.4); color: var(--secondary);">H-30</div>
+              <div class="radar-item-title">Perpanjangan Izin Usaha & NIB UMKM</div>
+              <div class="radar-item-time" style="color: var(--on-surface-variant);">Jatuh Tempo: 18 Hari Lagi</div>
+            </div>
+            <button class="radar-view-btn">View</button>
+          </div>
+
+          <div class="radar-item" style="border-color: rgba(208, 188, 255, 0.4);">
+            <div class="radar-item-info">
+              <div class="radar-item-status" style="background-color: rgba(208, 188, 255, 0.4); color: var(--secondary);">H-30</div>
+              <div class="radar-item-title">Kontrak Kerjasama Supplier Kemasan</div>
+              <div class="radar-item-time" style="color: var(--on-surface-variant);">Jatuh Tempo: 24 Hari Lagi</div>
+            </div>
+            <button class="radar-view-btn">View</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 e-SURAT UMKM v3.2.1. Hak Cipta Dilindungi. | <a href="#privacy" style="text-decoration: none; color: inherit;">Kebijakan Privasi</a> | <a href="#terms" style="text-decoration: none; color: inherit;">Syarat & Ketentuan</a> | <a href="#help" style="text-decoration: none; color: inherit;">Bantuan</a></p>
+  </footer>
+
+  <script>
+    function toggleSidebar() {
+      const sidebar = document.querySelector('.sidebar');
+      sidebar.classList.toggle('active');
+    }
+
+    function toggleUserMenu() {
+      // Toggle user menu implementation
+    }
+
+    document.addEventListener('click', (e) => {
+      const sidebar = document.querySelector('.sidebar');
+      if (!sidebar.contains(e.target) && !e.target.closest('.btn-icon') && window.innerWidth < 1024) {
+        sidebar.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>

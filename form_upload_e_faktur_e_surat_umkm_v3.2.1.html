@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Upload E-Faktur Baru - e-SURAT UMKM v3.2.1</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-container": "#c4abff",
+            "surface": "#0d1321",
+            "primary-fixed-dim": "#3cd7ff",
+            "error": "#ffb4ab",
+            "surface-dim": "#0d1321",
+            "inverse-on-surface": "#2a303f",
+            "tertiary-container": "#49da9f",
+            "surface-container-high": "#232a38",
+            "on-tertiary-container": "#005c3e",
+            "primary": "#a8e8ff",
+            "outline-variant": "#3c494e",
+            "on-surface-variant": "#bbc9cf",
+            "surface-container-lowest": "#070e1b",
+            "surface-bright": "#333948",
+            "on-tertiary-fixed": "#002113",
+            "tertiary": "#6af7ba",
+            "secondary": "#d0bcff",
+            "error-container": "#93000a",
+            "primary-fixed": "#b4ebff",
+            "secondary-fixed": "#e9ddff",
+            "on-primary-fixed-variant": "#004e5f",
+            "primary-container": "#00d4ff",
+            "on-error-container": "#ffdad6",
+            "on-error": "#690005",
+            "on-background": "#dce2f5",
+            "background": "#0d1321",
+            "tertiary-fixed": "#6ffbbe",
+            "on-primary-container": "#00586b",
+            "on-secondary": "#3c0091",
+            "surface-container-highest": "#2e3543",
+            "inverse-surface": "#dce2f5",
+            "on-primary-fixed": "#001f27",
+            "secondary-container": "#571bc1",
+            "surface-container-low": "#151c29",
+            "on-tertiary": "#003824",
+            "on-surface": "#dce2f5",
+            "on-primary": "#003642",
+            "on-secondary-fixed": "#23005c",
+            "inverse-primary": "#00677e",
+            "tertiary-fixed-dim": "#4edea3",
+            "on-secondary-fixed-variant": "#5516be",
+            "outline": "#859398",
+            "surface-variant": "#2e3543",
+            "on-tertiary-fixed-variant": "#005236",
+            "secondary-fixed-dim": "#d0bcff",
+            "surface-tint": "#3cd7ff",
+            "surface-container": "#19202d"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "0.5rem",
+            "space-xl": "2rem",
+            "margin": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "gutter": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Inter"],
+            "label-md": ["Inter"],
+            "title-md": ["Inter"],
+            "body-sm": ["Inter"],
+            "headline-lg-mobile": ["Inter"],
+            "headline-lg": ["Inter"],
+            "headline-md": ["Inter"],
+            "body-md": ["Inter"],
+            "body-lg": ["Inter"],
+            "label-lg": ["Inter"],
+            "label-sm": ["Inter"]
+          },
+          "fontSize": {
+            "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "400" }],
+            "headline-lg-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.04em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .glass-panel {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .glow-cyan {
+      box-shadow: 0 0 18px rgba(0, 212, 255, 0.16);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<aside class="hidden lg:flex fixed left-0 top-0 h-screen w-64 z-40 flex-col justify-between p-4 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/40 dark:border-outline-variant/40 backdrop-blur-md">
+<div class="flex flex-col gap-5 overflow-y-auto pr-1">
+<div class="flex items-center gap-3 px-2 py-1">
+<div class="w-9 h-9 rounded-lg bg-primary-container/20 border border-primary-container/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<div>
+<div class="font-title-md text-title-md font-bold text-primary dark:text-primary leading-tight">e-SURAT UMKM</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">v3.2.1 Enterprise</div>
+</div>
+</div>
+<button class="w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 glow-cyan hover:opacity-95 active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Buat Surat Baru</span>
+</button>
+<nav aria-label="Navigasi Utama" class="flex flex-col gap-1">
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface font-label-lg text-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface font-label-lg text-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">inbox</span>
+<span>Surat Masuk</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface font-label-lg text-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">outbox</span>
+<span>Surat Keluar</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface font-label-lg text-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">forward_to_inbox</span>
+<span>Disposisi</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface font-label-lg text-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">radar</span>
+<span>Radar Tenggat</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 py-2 pr-3 rounded-lg bg-surface-container-high/70 text-primary dark:text-primary font-semibold border-l-2 border-primary pl-3 font-label-lg text-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span>Arsip Digital</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface font-label-lg text-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span>Template Surat</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface font-label-lg text-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span>Buku Agenda</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface font-label-lg text-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">assessment</span>
+<span>Laporan</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface font-label-lg text-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>Pengguna</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface font-label-lg text-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span>Log Aktivitas</span>
+</a>
+<a class="flex items-center gap-3 py-2 pr-3 rounded-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface font-label-lg text-label-lg transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<div class="pt-3 border-t border-outline-variant/40 flex items-center gap-3 px-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-primary/30 flex items-center justify-center text-primary font-label-md text-label-md font-semibold">
+        AD
+      </div>
+<div class="min-w-0">
+<div class="font-label-md text-label-md text-on-surface truncate">Admin Pajak UMKM</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">PT Maju Bersama</div>
+</div>
+</div>
+</aside>
+<div class="lg:pl-64 flex-1 flex flex-col min-h-screen">
+<header class="sticky top-0 z-50 bg-surface-container/80 dark:bg-surface-container/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto gap-4">
+<div class="flex items-center gap-6">
+<span class="lg:hidden font-headline-sm text-headline-sm font-bold text-primary dark:text-primary tracking-tight">e-SURAT UMKM</span>
+<nav aria-label="Navigasi Atas" class="hidden md:flex items-center gap-6">
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Beranda</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Fitur</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Radar Tenggat</a>
+<a class="font-label-lg text-label-lg text-primary dark:text-primary font-semibold border-b-2 border-primary pb-1 hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Arsip</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center bg-surface-container-lowest/80 border border-outline-variant/50 rounded-lg px-3 py-1.5 w-56 focus-within:border-primary-container transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] mr-2">search</span>
+<input class="bg-transparent border-0 p-0 text-body-sm text-on-surface placeholder-on-surface-variant focus:ring-0 w-full" placeholder="Cari E-Faktur atau NPWP..." type="text"/>
+</div>
+<button aria-label="Notifikasi" class="p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high/60 transition-colors relative" type="button">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+<button class="px-3.5 py-1.5 rounded-lg bg-surface-container-high border border-primary/30 text-primary font-label-lg text-label-lg hover:bg-primary-container/15 active:scale-95 transition-all duration-150" type="button">
+            Masuk Admin
+          </button>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-8">
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 font-label-md text-label-md text-on-surface-variant mb-5">
+<a class="hover:text-primary transition-colors flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-[16px]">arrow_back</span>
+<span>Arsip E-Faktur</span>
+</a>
+<span class="text-outline">/</span>
+<span class="text-on-surface">Upload E-Faktur Baru</span>
+</nav>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+<div>
+<div class="flex flex-wrap items-center gap-3">
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Upload E-Faktur Baru</h1>
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-container/15 border border-tertiary/30 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>DJP Compliant</span>
+</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">
+            Unggah dokumen PDF E-Faktur resmi untuk pengarsipan digital terenkripsi dan pelaporan pajak UMKM.
+          </p>
+</div>
+</div>
+<div class="mb-6 rounded-xl bg-primary-container/10 border border-primary-container/35 px-4 py-3.5 flex items-start gap-3 glass-panel">
+<span class="material-symbols-outlined text-primary-container text-[22px] shrink-0 mt-0.5">shield_lock</span>
+<div class="font-body-md text-body-md text-on-surface">
+<span class="font-semibold text-primary">Peringatan Kepatuhan:</span>
+          Nomor E-Faktur bersifat permanen (immutable) setelah disimpan dan tidak dapat diubah. Pastikan nomor seri faktur pajak sesuai dengan dokumen PDF yang diunggah.
+        </div>
+</div>
+<form class="rounded-xl bg-surface-container/75 glass-panel border border-primary-container/25 p-6 sm:p-8 shadow-lg space-y-6" id="efakturForm">
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2">
+            File PDF E-Faktur <span class="text-error">*</span>
+</label>
+<div class="relative rounded-xl border-2 border-dashed border-primary-container/40 bg-surface-container-lowest/70 hover:border-primary-container hover:bg-surface-container-low/80 transition-all duration-200 p-8 text-center cursor-pointer" id="dropZone">
+<input accept="application/pdf,.pdf" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" id="pdfInput" required="" type="file"/>
+<div class="flex flex-col items-center gap-2 pointer-events-none" id="dropZoneDefault">
+<div class="w-12 h-12 rounded-full bg-primary-container/15 border border-primary-container/30 flex items-center justify-center text-primary-container mb-1">
+<span class="material-symbols-outlined text-[26px]">cloud_upload</span>
+</div>
+<p class="font-title-md text-title-md text-on-surface">
+                Seret &amp; lepas file PDF E-Faktur di sini
+              </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                atau <span class="text-primary font-medium underline">pilih file dari perangkat</span> (Format PDF, maks. 10MB)
+              </p>
+</div>
+<div class="hidden flex-col sm:flex-row items-center justify-between gap-4 text-left pointer-events-none" id="dropZoneSelected">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-tertiary-container/15 border border-tertiary/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[22px]">picture_as_pdf</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface font-semibold" id="selectedFileName"></p>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="selectedFileSize"></p>
+</div>
+</div>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-container/15 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Siap Diunggah
+              </span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="nomorEfaktur">
+              Nomor E-Faktur DJP <span class="text-error">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined text-primary-container text-[18px] absolute left-3.5 top-1/2 -translate-y-1/2">lock</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-on-surface placeholder-on-surface-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container font-body-md text-body-md transition-colors" id="nomorEfaktur" placeholder="Contoh: 010.004-25.84920116" required="" type="text"/>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1.5">
+              16 digit nomor seri faktur pajak resmi DJP.
+            </p>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="tanggalEfaktur">
+              Tanggal E-Faktur <span class="text-error">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">calendar_today</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-on-surface focus:border-primary-container focus:ring-1 focus:ring-primary-container font-body-md text-body-md transition-colors" id="tanggalEfaktur" required="" type="date"/>
+</div>
+</div>
+<div class="relative">
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="customerInput">
+              Tujuan / Customer (NPWP) <span class="text-error">*</span>
+</label>
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3.5 top-1/2 -translate-y-1/2">business</span>
+<input autocomplete="off" class="w-full pl-10 pr-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-on-surface placeholder-on-surface-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container font-body-md text-body-md transition-colors" id="customerInput" placeholder="Ketik nama perusahaan atau NPWP..." required="" type="text"/>
+</div>
+<div class="hidden absolute z-20 mt-1.5 w-full rounded-lg bg-surface-container-high border border-primary-container/30 shadow-xl overflow-hidden" id="customerDropdown">
+<button class="w-full text-left px-4 py-2.5 hover:bg-surface-container-highest transition-colors border-b border-outline-variant/30" data-value="PT Nusantara Digital — NPWP: 01.234.567.8-012.000" type="button">
+<div class="font-label-lg text-label-lg text-on-surface">PT Nusantara Digital</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">NPWP: 01.234.567.8-012.000</div>
+</button>
+<button class="w-full text-left px-4 py-2.5 hover:bg-surface-container-highest transition-colors border-b border-outline-variant/30" data-value="CV Karya Mandiri — NPWP: 02.987.654.3-045.000" type="button">
+<div class="font-label-lg text-label-lg text-on-surface">CV Karya Mandiri</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">NPWP: 02.987.654.3-045.000</div>
+</button>
+<button class="w-full text-left px-4 py-2.5 hover:bg-surface-container-highest transition-colors" data-value="PT Sentosa Logistik — NPWP: 03.456.789.0-021.000" type="button">
+<div class="font-label-lg text-label-lg text-on-surface">PT Sentosa Logistik</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">NPWP: 03.456.789.0-021.000</div>
+</button>
+</div>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="nilaiFaktur">
+              Nilai Faktur <span class="text-on-surface-variant font-body-sm text-body-sm">(Opsional)</span>
+</label>
+<div class="relative">
+<span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-label-lg text-label-lg text-on-surface-variant">Rp</span>
+<input class="w-full pl-11 pr-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-on-surface placeholder-on-surface-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container font-body-md text-body-md transition-colors" id="nilaiFaktur" inputmode="numeric" placeholder="0" type="text"/>
+</div>
+</div>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="catatan">
+            Catatan <span class="text-on-surface-variant font-body-sm text-body-sm">(Opsional)</span>
+</label>
+<textarea class="w-full px-4 py-2.5 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-on-surface placeholder-on-surface-variant focus:border-primary-container focus:ring-1 focus:ring-primary-container font-body-md text-body-md transition-colors resize-none" id="catatan" placeholder="Tambahkan keterangan atau referensi transaksi internal..." rows="3"></textarea>
+</div>
+<div class="pt-4 border-t border-outline-variant/40 flex flex-col-reverse sm:flex-row items-center justify-end gap-3">
+<a class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-surface-container-high border border-outline-variant/60 text-on-surface font-label-lg text-label-lg text-center hover:bg-surface-container-highest active:scale-95 transition-all duration-150" href="#">
+            Batal
+          </a>
+<button class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 glow-cyan hover:opacity-95 active:scale-95 transition-all duration-150" type="submit">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+<span>Upload &amp; Simpan E-Faktur</span>
+</button>
+</div>
+</form>
+</main>
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/40 dark:border-outline-variant/40 mt-auto">
+<div class="w-full px-6 py-8 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+          © 2025 e-SURAT UMKM v3.2.1. Hak Cipta Dilindungi.
+        </p>
+<div class="flex flex-wrap items-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Kebijakan Privasi</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Syarat &amp; Ketentuan</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Bantuan</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Kontak</a>
+</div>
+</div>
+</footer>
+</div>
+<script>
+    const pdfInput = document.getElementById('pdfInput');
+    const dropZoneDefault = document.getElementById('dropZoneDefault');
+    const dropZoneSelected = document.getElementById('dropZoneSelected');
+    const selectedFileName = document.getElementById('selectedFileName');
+    const selectedFileSize = document.getElementById('selectedFileSize');
+
+    pdfInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      selectedFileName.textContent = file.name;
+      selectedFileSize.textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB • PDF';
+      dropZoneDefault.classList.add('hidden');
+      dropZoneSelected.classList.remove('hidden');
+      dropZoneSelected.classList.add('flex');
+    });
+
+    const customerInput = document.getElementById('customerInput');
+    const customerDropdown = document.getElementById('customerDropdown');
+
+    customerInput.addEventListener('focus', () => {
+      customerDropdown.classList.remove('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!customerInput.contains(e.target) && !customerDropdown.contains(e.target)) {
+        customerDropdown.classList.add('hidden');
+      }
+    });
+
+    customerDropdown.querySelectorAll('button').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        customerInput.value = btn.getAttribute('data-value');
+        customerDropdown.classList.add('hidden');
+      });
+    });
+
+    document.getElementById('efakturForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('E-Faktur berhasil divalidasi dan disimpan secara permanen ke Arsip Digital.');
+    });
+  </script>
+</body></html>

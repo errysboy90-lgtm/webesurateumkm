@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>e-SURAT UMKM v3.2.1 — Full Admin Panel</title>
+  <meta name="description" content="Sistem manajemen surat, kontrak, dan arsip digital dengan verifikasi QR real-time">
+  <meta name="theme-color" content="#0d1321">
+
+  <style>
+    :root {
+      --color-surface: #0d1321;
+      --color-surface-high: #232a38;
+      --color-surface-highest: #2e3543;
+      --color-on-surface: #dce2f5;
+      --color-primary: #00d4ff;
+      --color-secondary: #d0bcff;
+      --color-tertiary: #6af7ba;
+      --color-error: #ffb4ab;
+      --color-success: #10b981;
+      --color-warning: #f59e0b;
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2rem;
+      --transition-fast: 150ms ease-in-out;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif;
+      background-color: var(--color-surface);
+      color: var(--color-on-surface);
+      overflow: hidden;
+    }
+
+    #app {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      height: 100vh;
+    }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--space-xl);
+      height: 64px;
+      background: rgba(13, 19, 33, 0.85);
+      border-bottom: 1px solid var(--color-surface-high);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .navbar__brand {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--color-primary);
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .navbar__actions {
+      display: flex;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-surface);
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 4px 12px rgba(0, 212, 255, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-on-surface);
+      border: 1px solid var(--color-surface-high);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all var(--transition-fast);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--color-primary);
+      color: var(--color-primary);
+    }
+
+    /* ===== MAIN LAYOUT ===== */
+    .main {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      overflow: hidden;
+    }
+
+    .sidebar {
+      background: var(--color-surface);
+      border-right: 1px solid var(--color-surface-high);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      padding: var(--space-lg);
+      gap: var(--space-md);
+    }
+
+    .sidebar__item {
+      padding: 12px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--color-on-surface);
+      transition: all var(--transition-fast);
+      border: 1px solid transparent;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .sidebar__item:hover {
+      background: var(--color-surface-high);
+      color: var(--color-primary);
+    }
+
+    .sidebar__item.active {
+      background: var(--color-primary);
+      color: var(--color-surface);
+    }
+
+    .content {
+      overflow-y: auto;
+      padding: var(--space-xl);
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 200ms;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .page-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: var(--space-xl);
+      color: var(--color-on-surface);
+    }
+
+    /* ===== CARDS & COMPONENTS ===== */
+    .card {
+      background: rgba(35, 42, 56, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 212, 255, 0.1);
+      border-radius: 12px;
+      padding: var(--space-lg);
+      transition: all var(--transition-fast);
+    }
+
+    .card:hover {
+      border-color: rgba(0, 212, 255, 0.3);
+      box-shadow: 0 0 16px rgba(0, 212, 255, 0.15);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .kpi-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .kpi-card__value {
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--color-primary);
+    }
+
+    /* ===== FORMS ===== */
+    .form-group {
+      margin-bottom: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .form-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--color-on-surface);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      padding: 12px 16px;
+      background: var(--color-surface);
+      border: 1px solid var(--color-surface-high);
+      border-radius: 8px;
+      color: var(--color-on-surface);
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--color-primary);
+      box-shadow: 0 0 8px rgba(0, 212, 255, 0.2);
+    }
+
+    /* ===== TABLES ===== */
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    .table thead {
+      background: var(--color-surface-high);
+    }
+
+    .table th {
+      padding: 12px 16px;
+      text-align: left;
+      font-weight: 600;
+      border-bottom: 1px solid var(--color-surface-highest);
+    }
+
+    .table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(132, 147, 152, 0.1);
+    }
+
+    .table tbody tr:hover {
+      background: var(--color-surface-high);
+    }
+
+    /* ===== BADGES ===== */
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge--success {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--color-success);
+    }
+
+    .badge--warning {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--color-warning);
+    }
+
+    .badge--danger {
+      background: rgba(255, 180, 171, 0.15);
+      color: var(--color-error);
+    }
+
+    /* ===== TOAST NOTIFICATIONS ===== */
+    .toast {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      background: var(--color-surface-highest);
+      border-left: 4px solid var(--color-primary);
+      padding: var(--space-lg);
+      border-radius: 8px;
+      z-index: 9999;
+      animation: slideIn 200ms;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateX(400px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+
+    /* ===== MODAL ===== */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-lg);
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal__content {
+      background: var(--color-surface);
+      border: 1px solid var(--color-surface-high);
+      border-radius: 12px;
+      padding: var(--space-xl);
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: var(--space-xl);
+    }
+
+    .modal__title {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .modal__close {
+      background: none;
+      border: none;
+      color: var(--color-on-surface);
+      font-size: 24px;
+      cursor: pointer;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .main {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page-title {
+        font-size: 24px;
+      }
+
+      .content {
+        padding: var(--space-md);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="app">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="navbar__brand">
+        📋 e-SURAT UMKM v3.2.1
+      </div>
+      <div class="navbar__actions">
+        <span id="user-name" style="color: var(--color-primary); font-weight: 600;"></span>
+        <button class="btn-secondary" onclick="handleLogout()">Logout</button>
+      </div>
+    </nav>
+
+    <!-- MAIN -->
+    <div class="main">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar__item active" data-section="dashboard">📊 Dashboard</div>
+        <div class="sidebar__item" data-section="surat-masuk">📥 Surat Masuk</div>
+        <div class="sidebar__item" data-section="surat-keluar">📤 Surat Keluar</div>
+        <div class="sidebar__item" data-section="kontrak">📋 Kontrak</div>
+        <div class="sidebar__item" data-section="efaktur">🧾 E-Faktur</div>
+        <div class="sidebar__item" data-section="berita-acara">📋 Berita Acara</div>
+        <div class="sidebar__item" data-section="arsip">📚 Arsip Penting</div>
+        <div class="sidebar__item" data-section="kontak">👥 Kontak CRM</div>
+        <div class="sidebar__item" data-section="radar">⏰ Radar Tenggat</div>
+        <div class="sidebar__item" data-section="laporan">📊 Laporan</div>
+        <div class="sidebar__item" data-section="verifikasi">✅ Verifikasi QR</div>
+        <div class="sidebar__item" data-section="pengaturan">⚙️ Pengaturan</div>
+      </aside>
+
+      <!-- CONTENT -->
+      <div class="content">
+        <!-- DASHBOARD -->
+        <section id="section-dashboard" class="section active">
+          <h1 class="page-title">Dashboard</h1>
+
+          <div class="kpi-grid">
+            <div class="card kpi-card">
+              <div>📋 Nomor Terakhir</div>
+              <div class="kpi-card__value" id="kpi-latest">-</div>
+              <div style="font-size: 12px; color: var(--color-warning);">Terbit hari ini</div>
+            </div>
+
+            <div class="card kpi-card">
+              <div>📥 Surat Masuk</div>
+              <div class="kpi-card__value" id="kpi-masuk">-</div>
+              <div style="font-size: 12px; color: var(--color-warning);">Bulan ini</div>
+            </div>
+
+            <div class="card kpi-card">
+              <div>📤 Surat Keluar</div>
+              <div class="kpi-card__value" id="kpi-keluar">-</div>
+              <div style="font-size: 12px; color: var(--color-warning);">Terbit</div>
+            </div>
+
+            <div class="card kpi-card">
+              <div>📋 Kontrak Aktif</div>
+              <div class="kpi-card__value" id="kpi-kontrak">-</div>
+              <div style="font-size: 12px; color: var(--color-warning);">Total</div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top: var(--space-xl);">
+            <h3 style="margin-bottom: var(--space-lg);">Radar Tenggat (7 Hari)</h3>
+            <div id="radar-alerts" style="text-align: center; color: var(--color-warning);">
+              Memuat data...
+            </div>
+          </div>
+        </section>
+
+        <!-- SURAT MASUK -->
+        <section id="section-surat-masuk" class="section">
+          <h1 class="page-title">Surat Masuk</h1>
+
+          <div style="margin-bottom: var(--space-lg);">
+            <button class="btn-primary" onclick="showModalAddSuratMasuk()">+ Tambah Surat Masuk</button>
+          </div>
+
+          <div class="card">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Asal</th>
+                  <th>Perihal</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="table-surat-masuk">
+                <tr>
+                  <td colspan="5" style="text-align: center; color: var(--color-warning);">Memuat data...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- SURAT KELUAR -->
+        <section id="section-surat-keluar" class="section">
+          <h1 class="page-title">Surat Keluar</h1>
+
+          <div style="margin-bottom: var(--space-lg);">
+            <button class="btn-primary" onclick="showModalAddSuratKeluar()">+ Buat Surat Keluar</button>
+          </div>
+
+          <div class="card">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Nomor</th>
+                  <th>Tanggal</th>
+                  <th>Kepada</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="table-surat-keluar">
+                <tr>
+                  <td colspan="5" style="text-align: center; color: var(--color-warning);">Memuat data...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- PLACEHOLDER SECTIONS -->
+        <section id="section-kontrak" class="section">
+          <h1 class="page-title">Manajemen Kontrak</h1>
+          <div class="card" style="text-align: center; padding: 3rem;">
+            <p style="color: var(--color-warning);">Fitur dalam pengembangan...</p>
+          </div>
+        </section>
+
+        <section id="section-efaktur" class="section">
+          <h1 class="page-title">E-Faktur</h1>
+          <div class="card" style="text-align: center; padding: 3rem;">
+            <p style="color: var(--color-warning);">Fitur dalam pengembangan...</p>
+          </div>
+        </section>
+
+        <section id="section-berita-acara" class="section">
+          <h1 class="page-title">Berita Acara</h1>
+          <div class="card" style="text-align: center; padding: 3rem;">
+            <p style="color: var(--color-warning);">Fitur dalam pengembangan...</p>
+          </div>
+        </section>
+
+        <section id="section-arsip" class="section">
+          <h1 class="page-title">Arsip Penting</h1>
+          <div class="card" style="text-align: center; padding: 3rem;">
+            <p style="color: var(--color-warning);">Fitur dalam pengembangan...</p>
+          </div>
+        </section>
+
+        <section id="section-kontak" class="section">
+          <h1 class="page-title">Kontak CRM</h1>
+          <div class="card" style="text-align: center; padding: 3rem;">
+            <p style="color: var(--color-warning);">Fitur dalam pengembangan...</p>
+          </div>
+        </section>
+
+        <section id="section-radar" class="section">
+          <h1 class="page-title">Radar Tenggat</h1>
+          <div class="card" style="text-align: center; padding: 3rem;">
+            <p style="color: var(--color-warning);">Fitur dalam pengembangan...</p>
+          </div>
+        </section>
+
+        <section id="section-laporan" class="section">
+          <h1 class="page-title">Laporan & Ekspor</h1>
+          <div class="card" style="text-align: center; padding: 3rem;">
+            <p style="color: var(--color-warning);">Fitur dalam pengembangan...</p>
+          </div>
+        </section>
+
+        <section id="section-verifikasi" class="section">
+          <h1 class="page-title">Verifikasi QR Code</h1>
+          <div class="card">
+            <div class="form-group">
+              <label class="form-label">Masukkan Kode Verifikasi (10 digit)</label>
+              <input type="text" class="form-input" id="qr-code-input" placeholder="A1B2C3D4E5">
+              <button class="btn-primary" onclick="handleVerifyQR()" style="margin-top: var(--space-md);">Verifikasi</button>
+            </div>
+            <div id="qr-result" style="margin-top: var(--space-lg);"></div>
+          </div>
+        </section>
+
+        <section id="section-pengaturan" class="section">
+          <h1 class="page-title">Pengaturan</h1>
+          <div class="card" style="text-align: center; padding: 3rem;">
+            <p style="color: var(--color-warning);">Fitur dalam pengembangan...</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Surat Masuk -->
+  <div id="modal-add-sm" class="modal">
+    <div class="modal__content">
+      <div class="modal__header">
+        <h2 class="modal__title">Tambah Surat Masuk</h2>
+        <button class="modal__close" onclick="closeModal('modal-add-sm')">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Tanggal Terima</label>
+        <input type="date" class="form-input" id="sm-tanggal">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Asal Surat</label>
+        <input type="text" class="form-input" id="sm-asal" placeholder="Nama instansi/perusahaan">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Perihal</label>
+        <textarea class="form-textarea" id="sm-perihal" placeholder="Deskripsi surat"></textarea>
+      </div>
+
+      <button class="btn-primary" onclick="handleAddSuratMasuk()" style="width: 100%;">Simpan</button>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Surat Keluar -->
+  <div id="modal-add-sk" class="modal">
+    <div class="modal__content">
+      <div class="modal__header">
+        <h2 class="modal__title">Buat Surat Keluar</h2>
+        <button class="modal__close" onclick="closeModal('modal-add-sk')">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Jenis Surat</label>
+        <select class="form-select" id="sk-jenis">
+          <option value="INV">Surat Permohonan Pembayaran (INV)</option>
+          <option value="PO">Purchase Order (PO)</option>
+          <option value="SPK">Surat Perintah Kerja (SPK)</option>
+          <option value="KTR">Kontrak / Perjanjian (KTR)</option>
+          <option value="SJ">Surat Jalan (SJ)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Kepada (Penerima)</label>
+        <input type="text" class="form-input" id="sk-kepada" placeholder="Nama penerima">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Perihal</label>
+        <textarea class="form-textarea" id="sk-perihal" placeholder="Isi surat"></textarea>
+      </div>
+
+      <button class="btn-primary" onclick="handleAddSuratKeluar()" style="width: 100%;">Buat DRAF</button>
+    </div>
+  </div>
+
+  <script>
+    // ============================================================================
+    // CONFIGURATION
+    // ============================================================================
+    const CONFIG = {
+      GAS_URL: 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec',
+      CACHE_TTL: {
+        MASTER: 3600,
+        LIST: 600,
+        PUBLIC: 300
+      }
+    };
+
+    // ============================================================================
+    // STATE MANAGEMENT
+    // ============================================================================
+    window.appState = {
+      user: null,
+      token: null,
+      cache: {},
+
+      setUser(user) {
+        this.user = user;
+        localStorage.setItem('app_user', JSON.stringify(user));
+      },
+
+      getUser() {
+        if (!this.user) {
+          this.user = JSON.parse(localStorage.getItem('app_user') || 'null');
+        }
+        return this.user;
+      },
+
+      setToken(token) {
+        this.token = token;
+        localStorage.setItem('app_token', token);
+      },
+
+      getToken() {
+        if (!this.token) {
+          this.token = localStorage.getItem('app_token');
+        }
+        return this.token;
+      },
+
+      clearSession() {
+        this.user = null;
+        this.token = null;
+        localStorage.removeItem('app_user');
+        localStorage.removeItem('app_token');
+      }
+    };
+
+    // ============================================================================
+    // API HELPERS
+    // ============================================================================
+    async function apiGet(action, params = {}) {
+      try {
+        const token = appState.getToken();
+        const url = new URL(CONFIG.GAS_URL);
+        url.searchParams.set('action', action);
+        if (token) url.searchParams.set('token', token);
+        Object.entries(params).forEach(([k, v]) => url.searchParams.set(k, v));
+
+        const response = await fetch(url.toString());
+        return await response.json();
+      } catch (err) {
+        console.error('API GET Error:', err);
+        return { success: false, message: err.message };
+      }
+    }
+
+    async function apiPost(action, data = {}) {
+      try {
+        const token = appState.getToken();
+        const payload = { action, token, ...data };
+
+        const response = await fetch(CONFIG.GAS_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+
+        return await response.json();
+      } catch (err) {
+        console.error('API POST Error:', err);
+        return { success: false, message: err.message };
+      }
+    }
+
+    // ============================================================================
+    // UI FUNCTIONS
+    // ============================================================================
+    function navigateTo(sectionId) {
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      document.getElementById(`section-${sectionId}`).classList.add('active');
+
+      document.querySelectorAll('.sidebar__item').forEach(item => {
+        item.classList.toggle('active', item.dataset.section === sectionId);
+      });
+
+      // Load data for section
+      loadSectionData(sectionId);
+    }
+
+    function showToast(message, type = 'info') {
+      const toast = document.createElement('div');
+      toast.className = 'toast';
+      toast.textContent = `${type === 'success' ? '✅' : '⚠️'} ${message}`;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+
+    function openModal(modalId) {
+      document.getElementById(modalId).classList.add('open');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.remove('open');
+    }
+
+    function showModalAddSuratMasuk() {
+      document.getElementById('sm-tanggal').valueAsDate = new Date();
+      openModal('modal-add-sm');
+    }
+
+    function showModalAddSuratKeluar() {
+      openModal('modal-add-sk');
+    }
+
+    // ============================================================================
+    // DATA LOADING
+    // ============================================================================
+    async function loadSectionData(sectionId) {
+      if (sectionId === 'dashboard') {
+        await loadDashboard();
+      } else if (sectionId === 'surat-masuk') {
+        await loadSuratMasuk();
+      } else if (sectionId === 'surat-keluar') {
+        await loadSuratKeluar();
+      }
+    }
+
+    async function loadDashboard() {
+      const result = await apiGet('getPublicDashboard');
+      if (result.success) {
+        const stats = result.data.stats;
+        document.getElementById('kpi-masuk').textContent = stats.suratMasukBulanIni || 0;
+        document.getElementById('kpi-keluar').textContent = stats.suratKeluarTerbit || 0;
+        document.getElementById('kpi-kontrak').textContent = stats.kontrakKeluarAktif || 0;
+
+        if (result.data.latestLetter) {
+          document.getElementById('kpi-latest').textContent = result.data.latestLetter.nomorSurat;
+        }
+      }
+    }
+
+    async function loadSuratMasuk() {
+      const result = await apiGet('getSuratMasukList');
+      if (result.success) {
+        const tbody = document.getElementById('table-surat-masuk');
+        const rows = result.data || [];
+
+        if (rows.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">Tidak ada data</td></tr>';
+        } else {
+          tbody.innerHTML = rows.map(sm => `
+            <tr>
+              <td>${new Date(sm.tanggalTerima).toLocaleDateString('id-ID')}</td>
+              <td>${sm.kontakId || '-'}</td>
+              <td>${sm.perihal}</td>
+              <td><span class="badge badge--success">${sm.status}</span></td>
+              <td><button class="btn-secondary" style="padding: 4px 8px;">Edit</button></td>
+            </tr>
+          `).join('');
+        }
+      } else {
+        showToast(result.message || 'Gagal memuat data', 'error');
+      }
+    }
+
+    async function loadSuratKeluar() {
+      const result = await apiGet('getSuratKeluarList');
+      if (result.success) {
+        const tbody = document.getElementById('table-surat-keluar');
+        const rows = result.data || [];
+
+        if (rows.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">Tidak ada data</td></tr>';
+        } else {
+          tbody.innerHTML = rows.map(sk => `
+            <tr>
+              <td>${sk.nomorSurat || '(DRAF)'}</td>
+              <td>${new Date(sk.tanggalSurat || new Date()).toLocaleDateString('id-ID')}</td>
+              <td>${sk.kontakId || '-'}</td>
+              <td><span class="badge ${sk.status === 'TERBIT' ? 'badge--success' : 'badge--warning'}">${sk.status}</span></td>
+              <td><button class="btn-secondary" style="padding: 4px 8px;">Detail</button></td>
+            </tr>
+          `).join('');
+        }
+      } else {
+        showToast(result.message || 'Gagal memuat data', 'error');
+      }
+    }
+
+    // ============================================================================
+    // FORM HANDLERS
+    // ============================================================================
+    async function handleAddSuratMasuk() {
+      const tanggal = document.getElementById('sm-tanggal').value;
+      const asal = document.getElementById('sm-asal').value;
+      const perihal = document.getElementById('sm-perihal').value;
+
+      if (!asal || !perihal) {
+        showToast('Harap isi semua field', 'error');
+        return;
+      }
+
+      const result = await apiPost('addSuratMasuk', {
+        data: {
+          tanggalTerima: tanggal,
+          kontakId: asal,
+          perihal: perihal
+        }
+      });
+
+      if (result.success) {
+        showToast('Surat masuk berhasil ditambahkan', 'success');
+        closeModal('modal-add-sm');
+        await loadSuratMasuk();
+      } else {
+        showToast(result.message || 'Gagal menambahkan surat', 'error');
+      }
+    }
+
+    async function handleAddSuratKeluar() {
+      const jenis = document.getElementById('sk-jenis').value;
+      const kepada = document.getElementById('sk-kepada').value;
+      const perihal = document.getElementById('sk-perihal').value;
+
+      if (!kepada || !perihal) {
+        showToast('Harap isi semua field', 'error');
+        return;
+      }
+
+      const result = await apiPost('addSuratKeluar', {
+        data: {
+          kodeJenis: jenis,
+          kontakId: kepada,
+          perihal: perihal
+        }
+      });
+
+      if (result.success) {
+        showToast('Surat keluar DRAF berhasil dibuat', 'success');
+        closeModal('modal-add-sk');
+        await loadSuratKeluar();
+      } else {
+        showToast(result.message || 'Gagal membuat surat', 'error');
+      }
+    }
+
+    async function handleVerifyQR() {
+      const code = document.getElementById('qr-code-input').value;
+
+      if (!code) {
+        showToast('Masukkan kode verifikasi', 'error');
+        return;
+      }
+
+      const result = await apiGet('verifyQRCode', { code });
+      const resultDiv = document.getElementById('qr-result');
+
+      if (result.success) {
+        const data = result.data;
+        resultDiv.innerHTML = `
+          <div style="background: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--color-success); padding: var(--space-lg); border-radius: 8px;">
+            <div style="color: var(--color-success); font-weight: 600; margin-bottom: var(--space-md);">✅ Surat Terverifikasi</div>
+            <div style="font-size: 14px;">
+              <p><strong>Nomor:</strong> ${data.nomorSurat}</p>
+              <p><strong>Perihal:</strong> ${data.perihal}</p>
+              <p><strong>Kepada:</strong> ${data.kepada}</p>
+              <p><strong>Tanggal:</strong> ${new Date(data.tanggalSurat).toLocaleDateString('id-ID')}</p>
+            </div>
+          </div>
+        `;
+      } else {
+        resultDiv.innerHTML = `
+          <div style="background: rgba(255, 180, 171, 0.1); border-left: 4px solid var(--color-error); padding: var(--space-lg); border-radius: 8px;">
+            <div style="color: var(--color-error); font-weight: 600;">❌ ${result.message}</div>
+          </div>
+        `;
+      }
+    }
+
+    async function handleLogout() {
+      await apiPost('logout', {});
+      appState.clearSession();
+      window.location.href = window.location.href.split('?')[0];
+    }
+
+    // ============================================================================
+    // INITIALIZATION
+    // ============================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Check if logged in
+      const user = appState.getUser();
+      if (!user || !appState.getToken()) {
+        // Redirect to login (TODO: implement login page)
+        window.location.href = '?page=login';
+        return;
+      }
+
+      // Display user name
+      document.getElementById('user-name').textContent = `👤 ${user.nama}`;
+
+      // Sidebar navigation
+      document.querySelectorAll('.sidebar__item').forEach(item => {
+        item.addEventListener('click', () => {
+          navigateTo(item.dataset.section);
+        });
+      });
+
+      // Modal close on outside click
+      document.querySelectorAll('.modal').forEach(modal => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            modal.classList.remove('open');
+          }
+        });
+      });
+
+      // Load initial dashboard
+      loadDashboard();
+    });
+  </script>
+</body>
+</html>

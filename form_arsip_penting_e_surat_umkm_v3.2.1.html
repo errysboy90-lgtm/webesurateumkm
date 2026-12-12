@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html class="dark" lang="id">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Form Arsip Penting - e-SURAT UMKM v3.2.1</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: { extend: { colors: { "primary-fixed-dim": "#3cd7ff", "outline": "#859398", "surface-container-lowest": "#070e1b", "tertiary-fixed-dim": "#4edea3", "on-surface-variant": "#bbc9cf", "surface": "#0d1321", "surface-container": "#19202d", "inverse-primary": "#00677e", "secondary-fixed-dim": "#d0bcff", "surface-container-highest": "#2e3543", "on-tertiary-container": "#005c3e", "secondary": "#d0bcff", "on-primary-fixed": "#001f27", "outline-variant": "#3c494e", "tertiary-container": "#49da9f", "inverse-surface": "#dce2f5", "on-tertiary-fixed": "#002113", "surface-container-high": "#232a38", "primary-container": "#00d4ff", "on-secondary-fixed": "#23005c", "on-tertiary-fixed-variant": "#005236", "surface-dim": "#0d1321", "surface-variant": "#2e3543", "on-primary": "#003642", "tertiary": "#6af7ba", "on-primary-fixed-variant": "#004e5f", "surface-tint": "#3cd7ff", "on-error": "#690005", "inverse-on-surface": "#2a303f", "on-background": "#dce2f5", "tertiary-fixed": "#6ffbbe", "primary": "#a8e8ff", "secondary-fixed": "#e9ddff", "on-secondary": "#3c0091", "surface-bright": "#333948", "background": "#0d1321", "error": "#ffb4ab", "on-secondary-fixed-variant": "#5516be", "on-secondary-container": "#c4abff", "primary-fixed": "#b4ebff", "on-error-container": "#ffdad6", "surface-container-low": "#151c29", "on-surface": "#dce2f5", "on-tertiary": "#003824", "secondary-container": "#571bc1", "on-primary-container": "#00586b", "error-container": "#93000a" } } }
+}
+</script>
+<style>
+body { font-family: 'Inter', sans-serif; }
+.glass-card { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0d1321; }
+::-webkit-scrollbar-thumb { background: #2e3543; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #3c494e; }
+</style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-fixed">
+<aside class="fixed left-0 top-0 h-screen w-64 z-40 flex flex-col justify-between p-4 bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant/40 dark:border-outline-variant/40 backdrop-blur-md transition-transform duration-300 -translate-x-full md:translate-x-0" id="sideNav">
+<div class="flex flex-col gap-4 overflow-y-auto pr-1">
+<div class="flex items-center justify-between px-2 py-1">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-lg bg-primary-container/15 border border-primary-container/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">verified_user</span>
+</div>
+<div>
+<div class="font-title-md text-title-md font-bold text-primary dark:text-primary">e-SURAT UMKM</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">v3.2.1 Enterprise</div>
+</div>
+</div>
+<button class="md:hidden text-on-surface-variant hover:text-primary p-1 rounded-lg" id="closeSideNav">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<button class="w-full py-2.5 px-4 rounded-lg bg-gradient-to-r from-primary-container to-secondary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-95 transition-all duration-200" type="button">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Buat Surat Baru</span>
+</button>
+<nav aria-label="Navigasi Utama" class="flex flex-col gap-1 mt-1">
+<a aria-current="page" class="flex items-center gap-3 py-2 rounded-r-lg font-label-lg text-label-lg text-primary dark:text-primary font-semibold border-l-2 border-primary pl-3 bg-primary-container/10 hover:bg-surface-container-high dark:hover:bg-surface-container-high active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span>Arsip Digital</span>
+</a>
+<a class="flex items-center gap-3 py-2 rounded-lg font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant pl-3 hover:bg-surface-container-high dark:hover:bg-surface-container-high hover:text-on-surface dark:hover:text-on-surface active:scale-95 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Pengaturan</span>
+</a>
+</nav>
+</div>
+<div class="pt-3 border-t border-outline-variant/40 flex items-center gap-3 px-2">
+<img alt="Avatar Administrator e-SURAT" class="w-9 h-9 rounded-full object-cover border border-primary-container/40" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='18' fill='%232e3543'/%3E%3Ccircle cx='18' cy='12' r='5' fill='%23a8e8ff'/%3E%3Cpath d='M9 28c0-5 4-9 9-9s9 4 9 9' fill='%23a8e8ff'/%3E%3C/svg%3E"/>
+<div class="min-w-0 flex-1">
+<div class="font-label-lg text-label-lg text-on-surface truncate">Budi Santoso</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">Super Admin</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">unfold_more</span>
+</div>
+</aside>
+<div class="md:pl-64 flex flex-col min-h-screen">
+<header class="sticky top-0 z-30 bg-surface-container/80 dark:bg-surface-container/80 backdrop-blur-md shadow-sm">
+<div class="flex justify-between items-center w-full px-6 py-3 max-w-7xl mx-auto gap-4">
+<div class="flex items-center gap-3">
+<button class="md:hidden p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors" id="openSideNav" type="button">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="md:hidden font-headline-sm text-headline-sm font-bold text-primary dark:text-primary tracking-tight">e-SURAT UMKM</span>
+<nav aria-label="Navigasi Atas" class="hidden md:flex items-center gap-6">
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Beranda</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Fitur</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Radar Tenggat</a>
+<a class="font-label-lg text-label-lg text-primary dark:text-primary font-semibold border-b-2 border-primary pb-1 hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Arsip</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden sm:flex items-center relative">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px] absolute left-3 pointer-events-none">search</span>
+<input class="w-56 lg:w-64 pl-9 pr-3 py-1.5 rounded-lg bg-surface-container-lowest/80 border border-outline-variant/50 text-body-md text-on-surface placeholder-on-surface-variant/70 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/40 transition-all" placeholder="Cari nomor atau judul arsip..." type="text"/>
+</div>
+<button aria-label="Notifikasi" class="relative p-2 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container-high transition-colors active:scale-95" type="button">
+<span class="material-symbols-outlined text-[22px]">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary-container"></span>
+</button>
+<button class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-surface-container-high border border-primary-container/30 text-primary font-label-lg text-label-lg hover:bg-primary-container/15 transition-colors active:scale-95" type="button">
+<span>Masuk Admin</span>
+</button>
+<img alt="Avatar Admin UMKM" class="w-8 h-8 rounded-full object-cover border border-outline-variant/60" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232e3543'/%3E%3Ccircle cx='16' cy='10' r='4' fill='%23a8e8ff'/%3E%3Cpath d='M8 24c0-4 3.6-8 8-8s8 4 8 8' fill='%23a8e8ff'/%3E%3C/svg%3E"/>
+</div>
+</div>
+</header>
+<main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+<div class="mb-6">
+<nav aria-label="Breadcrumb" class="flex items-center gap-2 font-body-sm text-body-sm text-on-surface-variant mb-2">
+<a class="hover:text-primary transition-colors" href="#">Arsip Digital</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Arsip Penting</a>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-primary font-medium">Tambah Arsip Baru</span>
+</nav>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h1 class="font-headline-lg-mobile md:font-headline-md text-headline-lg-mobile md:text-headline-md text-on-surface tracking-tight">Form Arsip Penting</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Pencatatan dokumen legalitas &amp; arsip penting dengan klasifikasi keamanan dan pemantauan Radar Tenggat</p>
+</div>
+<div class="flex items-center gap-2 self-start sm:self-auto px-3 py-1.5 rounded-full bg-primary-container/10 border border-primary-container/30 text-primary font-label-md text-label-md">
+<span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+<span>Enkripsi AES-256 Aktif</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+<section class="lg:col-span-8 glass-card bg-surface-container/75 border border-primary-container/25 rounded-xl p-5 sm:p-6 shadow-lg">
+<form class="space-y-6" id="arsipForm">
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="judulDokumen">
+Judul Dokumen <span class="text-error">*</span>
+</label>
+<input class="w-full px-4 py-2.5 rounded-lg bg-surface-container-lowest/90 border border-outline-variant/50 text-body-md text-on-surface placeholder-on-surface-variant/60 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/40 transition-all" id="judulDokumen" placeholder="Contoh: Akta Pendirian Perusahaan &amp; SK Kemenkumham" required="" type="text"/>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="jenisDokumen">
+Jenis Dokumen <span class="text-error">*</span>
+</label>
+<div class="relative">
+<select class="w-full px-4 py-2.5 rounded-lg bg-surface-container-lowest/90 border border-outline-variant/50 text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/40 transition-all appearance-none" id="jenisDokumen" required="">
+<option disabled="" selected="" value="">Pilih jenis dokumen...</option>
+<option value="akta">Akta Perusahaan</option>
+<option value="nib">NIB / OSS</option>
+<option value="npwp">NPWP Badan</option>
+<option value="iso">Sertifikat ISO</option>
+<option value="pks">Perjanjian Kerjasama</option>
+<option value="izin">Izin Usaha</option>
+<option value="lainnya">Lainnya</option>
+</select>
+<span class="material-symbols-outlined text-on-surface-variant text-[20px] absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
+</div>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="nomorDokumen">
+Nomor Dokumen <span class="text-error">*</span>
+</label>
+<input class="w-full px-4 py-2.5 rounded-lg bg-surface-container-lowest/90 border border-outline-variant/50 text-body-md text-on-surface placeholder-on-surface-variant/60 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/40 transition-all" id="nomorDokumen" placeholder="AHU-0045123.AH.01.01.TAHUN 2026" required="" type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="tanggalTerbit">
+Tanggal Terbit <span class="text-error">*</span>
+</label>
+<input class="w-full px-4 py-2.5 rounded-lg bg-surface-container-lowest/90 border border-outline-variant/50 text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/40 transition-all [color-scheme:dark]" id="tanggalTerbit" required="" type="date"/>
+</div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<label class="block font-label-lg text-label-lg text-on-surface" for="tanggalBerakhir">
+Tanggal Berakhir / Kedaluwarsa
+</label>
+<label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+<input class="rounded border-outline bg-surface-container-lowest text-primary-container focus:ring-primary-container/40 w-4 h-4" id="seumurHidup" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Seumur hidup</span>
+</label>
+</div>
+<input class="w-full px-4 py-2.5 rounded-lg bg-surface-container-lowest/90 border border-outline-variant/50 text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/40 transition-all [color-scheme:dark] disabled:opacity-40 disabled:cursor-not-allowed" id="tanggalBerakhir" type="date"/>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Opsional jika dokumen berlaku seumur hidup.</p>
+</div>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2.5">
+Klasifikasi Keamanan <span class="text-error">*</span>
+</label>
+<div aria-label="Klasifikasi Keamanan" class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup">
+<label class="klasifikasi-card cursor-pointer relative rounded-xl p-3.5 bg-surface-container-low/90 border border-tertiary/40 hover:border-tertiary transition-all flex flex-col gap-2">
+<input checked="" class="sr-only" name="klasifikasi" type="radio" value="PUBLIK"/>
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary/15 text-tertiary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px]">public</span>
+PUBLIK
+</span>
+<span class="material-symbols-outlined text-tertiary text-[18px] check-icon">check_circle</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dapat diakses umum &amp; mitra terverifikasi.</p>
+</label>
+<label class="klasifikasi-card cursor-pointer relative rounded-xl p-3.5 bg-surface-container-low/90 border border-outline-variant/50 hover:border-primary-container/60 transition-all flex flex-col gap-2">
+<input class="sr-only" name="klasifikasi" type="radio" value="INTERNAL"/>
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-container/15 text-primary font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px]">shield_person</span>
+INTERNAL
+</span>
+<span class="material-symbols-outlined text-on-surface-variant/30 text-[18px] check-icon">radio_button_unchecked</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Hanya Admin &amp; Super Admin organisasi.</p>
+</label>
+<label class="klasifikasi-card cursor-pointer relative rounded-xl p-3.5 bg-surface-container-low/90 border border-outline-variant/50 hover:border-error/60 transition-all flex flex-col gap-2">
+<input class="sr-only" name="klasifikasi" type="radio" value="RAHASIA"/>
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error/15 text-error font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[15px]">lock</span>
+RAHASIA
+</span>
+<span class="material-symbols-outlined text-on-surface-variant/30 text-[18px] check-icon">radio_button_unchecked</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Khusus Super Admin, terfilter di server.</p>
+</label>
+</div>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2">
+Unggah Berkas Scan <span class="text-error">*</span>
+</label>
+<div class="relative rounded-xl border-2 border-dashed border-outline-variant/70 hover:border-primary-container bg-surface-container-lowest/70 p-6 text-center cursor-pointer transition-all group" id="dropZone">
+<input accept=".pdf,.jpg,.jpeg,.png" class="hidden" id="fileInput" type="file"/>
+<div class="w-12 h-12 rounded-full bg-primary-container/10 border border-primary-container/30 flex items-center justify-center mx-auto mb-3 text-primary group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[26px]">cloud_upload</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface font-medium">Seret &amp; lepas berkas PDF/JPG/PNG di sini, atau <span class="text-primary underline">klik untuk memilih</span></p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Maks. 10MB • Mendukung unggahan bertahap (Chunking 2MB)</p>
+<div class="hidden mt-4 p-3 rounded-lg bg-surface-container border border-primary-container/30 text-left" id="filePreview">
+<div class="flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-primary">description</span>
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface truncate" id="fileName">dokumen.pdf</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant" id="fileSize">2.4 MB • Siap diunggah</div>
+</div>
+</div>
+<button class="text-on-surface-variant hover:text-error p-1 rounded-lg transition-colors" id="removeFileBtn" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div>
+<label class="block font-label-lg text-label-lg text-on-surface mb-2" for="catatan">
+Catatan / Keterangan Tambahan
+</label>
+<textarea class="w-full px-4 py-2.5 rounded-lg bg-surface-container-lowest/90 border border-outline-variant/50 text-body-md text-on-surface placeholder-on-surface-variant/60 focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container/40 transition-all resize-y" id="catatan" placeholder="Tambahkan catatan lokasi fisik dokumen, nomor rak arsip, atau keterangan legalitas lainnya..." rows="3"></textarea>
+</div>
+<div class="pt-4 border-t border-outline-variant/40 flex flex-col-reverse sm:flex-row items-center justify-end gap-3">
+<button class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-surface-container-high border border-outline-variant/60 text-on-surface font-label-lg text-label-lg hover:bg-surface-container-highest transition-colors active:scale-95" type="button">
+Batal
+</button>
+<button class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-primary-container text-on-primary-fixed font-label-lg text-label-lg font-semibold hover:bg-primary-fixed-dim shadow-sm transition-all active:scale-95 flex items-center justify-center gap-2" type="submit">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Simpan Arsip Penting</span>
+</button>
+</div>
+</form>
+</section>
+<aside class="lg:col-span-4 space-y-6">
+<div class="glass-card bg-surface-container/75 border border-primary-container/25 rounded-xl p-5 shadow-lg">
+<div class="flex items-start justify-between gap-3 mb-3">
+<div class="flex items-center gap-2.5">
+<div class="w-9 h-9 rounded-lg bg-primary-container/15 border border-primary-container/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">radar</span>
+</div>
+<h2 class="font-title-md text-title-md text-on-surface">Integrasi Radar Tenggat</h2>
+</div>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-tertiary/15 text-tertiary font-label-sm text-label-sm shrink-0">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+Pemantauan Aktif
+</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-4">
+Dokumen yang memiliki <span class="text-on-surface font-medium">Tanggal Berakhir</span> akan otomatis dipantau oleh sistem Radar Tenggat pada tahap berikut dengan notifikasi email otomatis:
+</p>
+<div class="grid grid-cols-2 gap-2.5 mb-4">
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-outline-variant/40 flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-primary font-semibold">H-90</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Peringatan Awal</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-outline-variant/40 flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-primary font-semibold">H-60</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Persiapan</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-outline-variant/40 flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-secondary font-semibold">H-30</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Prioritas</span>
+</div>
+<div class="p-2.5 rounded-lg bg-surface-container-low border border-error/30 flex items-center gap-2">
+<span class="font-label-lg text-label-lg text-error font-semibold">H-7</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Kritis</span>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-primary-container/10 border border-primary-container/20 flex items-start gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">mail</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Notifikasi dikirim ke email PIC &amp; Super Admin terdaftar.</p>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<footer class="bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant/40 dark:border-outline-variant/40 mt-auto">
+<div class="w-full px-6 py-8 max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+© 2025 e-SURAT UMKM v3.2.1. Hak Cipta Dilindungi.
+</div>
+<div class="flex flex-wrap items-center justify-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Kebijakan Privasi</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Syarat &amp; Ketentuan</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Bantuan</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-primary transition-colors duration-200" href="#">Kontak</a>
+</div>
+</div>
+</footer>
+</div>
+<script>
+const sideNav = document.getElementById('sideNav');
+const openSideNav = document.getElementById('openSideNav');
+const closeSideNav = document.getElementById('closeSideNav');
+
+if (openSideNav && sideNav) {
+  openSideNav.addEventListener('click', () => sideNav.classList.remove('-translate-x-full'));
+}
+if (closeSideNav && sideNav) {
+  closeSideNav.addEventListener('click', () => sideNav.classList.add('-translate-x-full'));
+}
+
+const seumurHidupCheckbox = document.getElementById('seumurHidup');
+const tanggalBerakhirInput = document.getElementById('tanggalBerakhir');
+
+if (seumurHidupCheckbox && tanggalBerakhirInput) {
+  seumurHidupCheckbox.addEventListener('change', (e) => {
+    tanggalBerakhirInput.disabled = e.target.checked;
+    if (e.target.checked) {
+      tanggalBerakhirInput.value = '';
+    }
+  });
+}
+
+const klasifikasiCards = document.querySelectorAll('.klasifikasi-card');
+klasifikasiCards.forEach(card => {
+  card.addEventListener('click', () => {
+    klasifikasiCards.forEach(c => {
+      const icon = c.querySelector('.check-icon');
+      c.classList.remove('border-tertiary/40', 'border-primary-container', 'border-error');
+      c.classList.add('border-outline-variant/50');
+      if (icon) {
+        icon.textContent = 'radio_button_unchecked';
+        icon.classList.remove('text-tertiary', 'text-primary', 'text-error');
+        icon.classList.add('text-on-surface-variant/30');
+      }
+    });
+    const radio = card.querySelector('input[type="radio"]');
+    const icon = card.querySelector('.check-icon');
+    if (radio) {
+      radio.checked = true;
+      if (radio.value === 'PUBLIK') {
+        card.classList.replace('border-outline-variant/50', 'border-tertiary/40');
+        if (icon) {
+          icon.textContent = 'check_circle';
+          icon.classList.replace('text-on-surface-variant/30', 'text-tertiary');
+        }
+      } else if (radio.value === 'INTERNAL') {
+        card.classList.replace('border-outline-variant/50', 'border-primary-container');
+        if (icon) {
+          icon.textContent = 'check_circle';
+          icon.classList.replace('text-on-surface-variant/30', 'text-primary');
+        }
+      } else if (radio.value === 'RAHASIA') {
+        card.classList.replace('border-outline-variant/50', 'border-error');
+        if (icon) {
+          icon.textContent = 'check_circle';
+          icon.classList.replace('text-on-surface-variant/30', 'text-error');
+        }
+      }
+    }
+  });
+});
+
+const dropZone = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+const filePreview = document.getElementById('filePreview');
+const fileNameEl = document.getElementById('fileName');
+const fileSizeEl = document.getElementById('fileSize');
+const removeFileBtn = document.getElementById('removeFileBtn');
+
+if (dropZone && fileInput) {
+  dropZone.addEventListener('click', (e) => {
+    if (e.target.closest('#removeFileBtn')) return;
+    fileInput.click();
+  });
+  dropZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    dropZone.classList.add('border-primary-container', 'bg-primary-container/5');
+  });
+  dropZone.addEventListener('dragleave', () => {
+    dropZone.classList.remove('border-primary-container', 'bg-primary-container/5');
+  });
+  dropZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropZone.classList.remove('border-primary-container', 'bg-primary-container/5');
+    if (e.dataTransfer.files.length > 0) {
+      handleFile(e.dataTransfer.files[0]);
+    }
+  });
+  fileInput.addEventListener('change', (e) => {
+    if (e.target.files.length > 0) {
+      handleFile(e.target.files[0]);
+    }
+  });
+}
+
+function handleFile(file) {
+  if (!file) return;
+  const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+  fileNameEl.textContent = file.name;
+  fileSizeEl.textContent = `${sizeMB} MB • Siap diunggah (Chunking 2MB)`;
+  filePreview.classList.remove('hidden');
+}
+
+if (removeFileBtn) {
+  removeFileBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    fileInput.value = '';
+    filePreview.classList.add('hidden');
+  });
+}
+</script>
+</body>
+</html>

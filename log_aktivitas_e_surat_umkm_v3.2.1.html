@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html class="dark" lang="id">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Log Aktivitas - e-SURAT UMKM v3.2.1</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-slate-100 antialiased min-h-screen flex flex-col">
+<div class="max-w-6xl mx-auto w-full px-4 py-8">
+<h1 class="text-3xl font-bold text-slate-100 mb-2">Log Aktivitas Sistem</h1>
+<p class="text-slate-400 mb-6">Riwayat lengkap semua aktivitas pengguna dan perubahan dokumen</p>
+<div class="bg-slate-800/60 backdrop-blur border border-slate-700/50 rounded-xl mb-6 p-4 flex gap-3">
+<input class="flex-1 px-4 py-2 rounded-lg bg-slate-700/50 border border-slate-600 text-slate-100 placeholder-slate-500" placeholder="Cari aktivitas atau pengguna..." type="text"/>
+<select class="px-4 py-2 rounded-lg bg-slate-700/50 border border-slate-600 text-slate-100"><option>Semua Event</option><option>Upload</option><option>Edit</option><option>Hapus</option></select>
+</div>
+<div class="bg-slate-800/60 backdrop-blur border border-slate-700/50 rounded-xl overflow-hidden">
+<table class="w-full text-sm"><thead><tr class="border-b border-slate-700/50 bg-slate-700/30"><th class="px-6 py-3 text-left font-semibold">Waktu</th><th class="px-6 py-3 text-left font-semibold">Pengguna</th><th class="px-6 py-3 text-left font-semibold">Aktivitas</th><th class="px-6 py-3 text-left font-semibold">Detail</th><th class="px-6 py-3 text-left font-semibold">Status</th></tr></thead>
+<tbody class="divide-y divide-slate-700/50"><tr><td class="px-6 py-3">14 Des 2025, 14:32</td><td class="px-6 py-3">Budi Santoso</td><td class="px-6 py-3"><span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-xs">upload_file</span>Upload</span></td><td class="px-6 py-3 text-slate-400">form_berita_acara_v3.2.1.pdf</td><td class="px-6 py-3"><span class="px-2 py-1 rounded bg-green-500/20 text-green-300 text-xs">Sukses</span></td></tr>
+<tr><td class="px-6 py-3">14 Des 2025, 10:15</td><td class="px-6 py-3">Rina Kusuma</td><td class="px-6 py-3"><span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-xs">edit</span>Edit</span></td><td class="px-6 py-3 text-slate-400">Ubah klasifikasi dokumen</td><td class="px-6 py-3"><span class="px-2 py-1 rounded bg-green-500/20 text-green-300 text-xs">Sukses</span></td></tr>
+<tr><td class="px-6 py-3">13 Des 2025, 16:42</td><td class="px-6 py-3">Admin System</td><td class="px-6 py-3"><span class="inline-flex items-center gap-1"><span class="material-symbols-outlined text-xs">backup</span>Backup</span></td><td class="px-6 py-3 text-slate-400">Backup otomatis database</td><td class="px-6 py-3"><span class="px-2 py-1 rounded bg-green-500/20 text-green-300 text-xs">Sukses</span></td></tr>
+</tbody></table>
+</div>
+</div>
+<footer class="bg-slate-900/80 border-t border-slate-700/50 mt-auto py-6"><div class="max-w-6xl mx-auto px-4 text-center text-sm text-slate-500">© 2025 e-SURAT UMKM v3.2.1 • Hak Cipta Dilindungi</div></footer>
+</body>
+</html>
